@@ -7,6 +7,7 @@ The home page asks one question: professional or hobbies?
 ## Professional (`/professional`)
 Working demos for businesses, in Arabic and English. They are samples, not client work.
 - `professional/shops/`: a street of nine shops, each opening a one-page site or app. Direct links work too, such as `professional/shops/#restaurant`
+- `professional/shops/desk.js` and `desk.css`: the staff screen shared by the eight demos that take orders or bookings. New ones arrive with a sound; staff can accept, add, edit, take payment and print a receipt. Link straight to it with `/staff`, such as `professional/shops/#barber/staff`. Data stays in the visitor's browser and resets each day
 - `professional/cleaner/`: cleans CSV files in the browser and records every change
 - `professional/shots/`: preview pictures used on the list
 

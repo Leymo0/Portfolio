@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="format-detection" content="telephone=no,date=no,address=no,email=no"><title>Restaurant QR menu</title>
 <link href="https://fonts.googleapis.com/css2?family=Rakkas&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="demo.css">
+<link rel="stylesheet" href="demo.css"><link rel="stylesheet" href="desk.css">
 <style>
 :root{--bg:#ffc62e;--ink:#3a0d06;--pri:#c3261b;--acc:#7a120a;--body:Tajawal;--head:Rakkas;--r:8px;--line:#3a0d0655;--footink:#ffe9b0}
 body{padding-bottom:84px;font-size:17px}.logo{font-size:28px!important;font-weight:400!important}h1,h2{font-weight:400}h1{font-size:clamp(46px,9vw,84px);line-height:1}
@@ -20,8 +20,8 @@ body{padding-bottom:84px;font-size:17px}.logo{font-size:28px!important;font-weig
 <main id="top"><section class="band hero"><div class="wrap"><div><h1 data-en="Rice, fire and saffron">رز ونار وزعفران</h1><p data-en="Scan the code on your table, choose your food, and the order goes straight to the kitchen.">امسح الباركود على طاولتك، اختر أكلك، والطلب يوصل المطبخ مباشرة.</p><div class="chips" id="mode"></div></div><svg id="big" viewBox="0 0 200 200" aria-hidden="true"></svg></div></section>
 <nav class="cats" id="cats"></nav><section class="band" id="menu"><div class="wrap"><div id="list"></div><label style="margin-top:28px"><span data-en="Note for the kitchen">ملاحظة للمطبخ</span><input id="note" placeholder="مثال: بدون بصل" data-pen="For example: no onions"></label></div></section></main>
 <footer class="foot"><div class="wrap"><span data-en="Open daily, 12 PM to 1 AM">يوميًا من 12 ظهرًا حتى 1 صباحًا</span><span data-en="Sample restaurant. Name and prices are made up.">مطعم للعرض. الاسم والأسعار من وحي الخيال.</span></div></footer>
-<div id="cart"><span id="sum" aria-live="polite"></span><button class="btn" id="send" data-en="Review order">راجع الطلب</button></div>
-<script src="demo.js"></script><script>{
+<div id="cart"><span id="sum" aria-live="polite"></span><button class="btn" id="send" data-en="Send order">أرسل الطلب</button></div>
+<script src="demo.js"></script><script src="desk.js"></script><script>{
 // Plates are drawn, not photographed: base food colour, topping colour, topping count
 const M=[['رز ولحوم','Rice and meat',[['كبسة دجاج','Chicken kabsa','رز بهارات، نصف دجاجة، صلصة دقوس','Spiced rice, half chicken, daqoos sauce',32,'#f08a1d','#8a3b12',4],['مندي لحم','Lamb mandi','لحم مدخن على رز بالزعفران','Smoked lamb on saffron rice',58,'#f7b733','#5e2410',5],['مظبي دجاج','Chicken madhbi','دجاج على الحجر مع رز أبيض','Stone-grilled chicken, white rice',35,'#fff3d1','#b3561b',4]]],
 ['مشاوي','Grills',[['مشكل مشاوي','Mixed grill','كباب، شيش طاووق، أوصال','Kebab, shish tawook, lamb cubes',62,'#e9c08a','#7a2d10',8],['كباب لحم','Lamb kebab','أربعة أسياخ مع خبز التنور','Four skewers with tannour bread',44,'#edcf9d','#6b260e',6]]],
@@ -40,7 +40,13 @@ $('#list').innerHTML=M.map((m,i)=>`<h2 id="c${i}">${t(m[0],m[1])}</h2><div class
 const fly=p=>{if(calm)return;const a=p.getBoundingClientRect(),b=$('#sum').getBoundingClientRect(),c=p.cloneNode(true);c.style.cssText=`position:fixed;left:${a.left}px;top:${a.top}px;width:${a.width}px;z-index:7;pointer-events:none`;document.body.append(c);const x=b.left+b.width/2-a.left-a.width/2,y=b.top-a.top-a.height/3;c.animate([{transform:'none'},{transform:`translate(${x*.45}px,${Math.min(y*.3,0)-70}px) scale(.9) rotate(90deg)`,offset:.45},{transform:`translate(${x}px,${y}px) scale(.2) rotate(220deg)`}],{duration:620,easing:'ease-in'}).onfinish=()=>{c.remove();bump($('#sum'))}};
 const qty=i=>{$('#q'+i).innerHTML=(q[i]?`<button class="m" data-i="${i}" data-n="-1" aria-label="${t('أنقص','Remove one')}">−</button><span>${q[i]}</span>`:'')+`<button data-i="${i}" data-n="1" aria-label="${t('أضف','Add')} ${t(A[i][0],A[i][1])}">+</button>`};
 ready(draw);
+const li=(i,q)=>({n:[A[i][0],A[i][1]],q,p:A[i][4]}),W=[['طاولة 7','Table 7'],['استلام من المطعم','Pick up'],['طاولة 1','Table 1'],['طاولة 2','Table 2'],['طاولة 3','Table 3'],['طاولة 4','Table 4'],['طاولة 5','Table 5'],['طاولة 6','Table 6']];
+const desk=Desk({key:'restaurant',name:['سفرة زعفران','Saffron Sofra'],kitchen:true,no:214,tune:[1568,2093,1568],types:[{k:'o',n:['الطلبات','Orders'],items:A.map(d=>[d[0],d[1],d[4]]),extra:[{k:'where',n:['المكان','Where'],opts:W}],
+stages:[[['جديد','New'],['اقبل وابدأ الطبخ','Accept and cook']],[['في المطبخ','In the kitchen'],['الطلب جاهز','Food is ready']],[['جاهز للتقديم','Ready to serve'],['استلم المبلغ','Take payment']],[['مكتمل','Done']]]}],
+seed:c=>{const m=n=>Date.now()-n*6e4;c.put({who:['طاولة 4','Table 4'],x:{where:5},lines:[li(3,1),li(5,2),li(9,4)],made:m(3),hot:1,note:['بدون بصل','No onions']});c.put({who:['نورة','Noura'],tel:'0551234567',x:{where:1},lines:[li(0,2),li(7,1)],st:1,made:m(11)});c.put({who:['طاولة 2','Table 2'],x:{where:3},lines:[li(1,1),li(6,1),li(8,1)],st:2,made:m(24)});for(const[a,b,w]of[[0,3,2],[4,2,4],[2,1,6]])c.put({who:W[w],x:{where:w},lines:[li(a,b),li(9,b)],st:3,paid:b%2?'card':'cash',paidAt:Date.now(),made:m(60+b*9)})},
+sample:c=>{const i=Math.random()*8|0,w=2+(Math.random()*6|0);return{who:W[w],x:{where:w},lines:[li(i,1+(i%2)),li(9,2)]}}});
 $('#list').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;q[i]=Math.max(0,q[i]+ +b.dataset.n);qty(i);bar();if(+b.dataset.n>0)fly($('#q'+i).closest('.it').querySelector('svg'));anim($(`#q${i} span`),[{transform:`translateY(${b.dataset.n>0?14:-14}px)`,opacity:0},{transform:'none',opacity:1}],{duration:260});$(`#q${i} [data-n="${q[i]?b.dataset.n:1}"]`).focus()};
 $('#mode').onclick=e=>{const b=e.target.closest('button');if(b){mode=b.dataset.m;$$('#mode button').forEach(x=>x.setAttribute('aria-pressed',x===b))}};
-$('#send').onclick=()=>{const n=$('#note').value.trim();message(t('طلبك جاهز للإرسال','Your order is ready to send'),[mode==='t'?t('طلب جديد، طاولة 7','New order, table 7'):t('طلب جديد، استلام','New order, pick up'),...q.flatMap((c,i)=>c?[`${c} × ${t(A[i][0],A[i][1])}: ${sar(c*A[i][4])}`]:[]),t('المجموع: ','Total: ')+sar(tot()),...(n?[t('ملاحظة: ','Note: ')+n]:[])].join('\n'))};
+$('#send').onclick=()=>{const n=$('#note').value.trim();const txt=[mode==='t'?t('طلب جديد، طاولة 7','New order, table 7'):t('طلب جديد، استلام','New order, pick up'),...q.flatMap((c,i)=>c?[`${c} × ${t(A[i][0],A[i][1])}: ${sar(c*A[i][4])}`]:[]),t('المجموع: ','Total: ')+sar(tot()),...(n?[t('ملاحظة: ','Note: ')+n]:[])].join('\n');
+desk.add({who:mode==='t'?W[0]:['زبون الاستلام','Pick-up customer'],x:{where:mode==='t'?0:1},lines:q.flatMap((c,i)=>c?[li(i,c)]:[]),note:n},true);q.fill(0);q.forEach((_,i)=>qty(i));bar();$('#note').value='';message(t('وصل طلبك للمطعم','Your order has reached the restaurant'),txt,[],true)};
 }</script></body></html>
