@@ -58,7 +58,7 @@ function Desk(cfg) {
   const extras = x => (typ(x).extra || []).filter(e => e.type !== 'color' && x.x[e.k] !== undefined && x.x[e.k] !== '').map(e => e.opts ? tx(e.opts[x.x[e.k]]) : `${tx(e.n)} ${x.x[e.k]}`);
   const PAY = { cash: ['نقدًا', 'Cash'], card: ['بطاقة', 'Card'] };
   const ticket = x => { const y = typ(x), g = y.stages[x.st]?.[1], sub = [...extras(x), view !== 'day' && x.res !== null && y.res?.length > 1 ? tx(y.res[x.res]) : ''].filter(v => v && v !== tx(x.who)).join(t('، ', ', '));
-    return `<article class="tk ${x.hot ? 'hot' : ''} ${view === 'day' && !x.st ? 'wait' : ''}" data-id="${x.id}"><header><b>#${x.no}</b>${when(x)}</header><h4>${esc(tx(x.who) || t('زبون', 'Customer'))}</h4>${sub ? `<p><b>${esc(sub)}</b></p>` : ''}
+    return `<article class="tk ${x.hot ? 'hot' : ''} ${view === 'day' && !x.st ? 'wait' : ''}" data-id="${x.id}"><header><b>#${x.no}</b>${when(x)}</header><h4>${esc(tx(x.who) || t('زبون', 'Customer'))}</h4>${sub ? `<p><b>${esc(sub)}</b></p>` : ''}${x.tel ? `<p class="inf"><a href="tel:${esc(x.tel.replace(/[^+\d]/g, ''))}" aria-label="${t('اتصل', 'Call')} ${esc(x.tel)}"><bdi dir="ltr">${esc(x.tel)}</bdi></a></p>` : ''}
     ${x.lines.length ? `<ul>${x.lines.map(l => `<li>${l.q > 1 || cfg.kitchen ? `<b>${l.q} ×</b> ` : ''}${esc(tx(l.n))}</li>`).join('')}</ul>` : ''}${x.note ? `<p class="nt">${esc(tx(x.note))}</p>` : ''}
     ${x.info.map(i => `<p class="inf">${esc(tx(i[0]))}: ${/^https:/.test(tx(i[1])) ? `<a href="${esc(tx(i[1]))}" target="_blank" rel="noopener">${t('افتح الخريطة', 'Open map')}</a>` : esc(tx(i[1]))}</p>`).join('')}
     ${x.pics.length ? `<div class="pics">${x.pics.map(p => `<img src="${p}" alt="${t('صورة من الزبون', 'Photo from the customer')}">`).join('')}</div>` : ''}
