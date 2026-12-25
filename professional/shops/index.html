@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Business demo sites</title>
+<meta name="claude:search" content="A street of nine shopfronts, each opening a working one-page sample website: optical shop, restaurant, cafe, barber, dental clinic, law office, home services, car workshop and an invoice app. Arabic first with an English switch. A web design portfolio for showing to business owners.">
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="demo.css">
+<style>
+:root{--bg:#ffd6c2;--ink:#3b1230;--pri:#3b1230;--acc:#d6336c;--body:Tajawal;--head:Lalezar;--r:10px}
+body{background:linear-gradient(#ff9f8a,#ffd6c2 520px)}.top{background:none;position:static}@view-transition{navigation:auto}
+h1{font-weight:400;font-size:clamp(40px,8vw,72px);line-height:1.05}
+.intro{padding-block:20px 36px}.intro p{max-width:46ch;font-size:18px;margin-top:12px}
+.street{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:34px 0;padding:0 max(3vw,12px)}
+.shop{display:grid;grid-template-rows:auto auto 1fr;text-decoration:none;background:var(--w);border-bottom:14px solid #5b3a52;outline-offset:-4px}
+.sign{background:var(--c);color:var(--o);padding:14px 16px 10px;font:400 27px/1.15 Lalezar,Tajawal,sans-serif;text-align:center}
+.awn{height:40px;background:repeating-linear-gradient(90deg,var(--c) 0 29px,#fff 29px 58px);-webkit-mask:radial-gradient(circle at 14.5px 24px,#000 14.5px,#0000 15px) 0 0/29px 100%,linear-gradient(#000 0 0) 0 0/100% 24px no-repeat;mask:radial-gradient(circle at 14.5px 24px,#000 14.5px,#0000 15px) 0 0/29px 100%,linear-gradient(#000 0 0) 0 0/100% 24px no-repeat;transition:height .25s}
+.shop:hover .awn{height:52px}
+.front{display:grid;grid-template-columns:1fr 78px;gap:14px;padding:8px 16px 0;align-items:end}
+.win{background:linear-gradient(135deg,#fff,#d9f1f5);border:5px solid var(--c);height:128px;display:grid;place-items:center}.win svg{height:96px;max-width:96%}
+.door{height:142px;border-radius:39px 39px 0 0;position:relative;perspective:420px;background:radial-gradient(circle at 50% 38%,#fff3c4,#ffc861 60%,#b9762a);box-shadow:inset 0 0 0 5px var(--c)}
+.leaf{position:absolute;inset:0;border-radius:inherit;background:var(--c);transform-origin:0 50%;transition:transform .7s cubic-bezier(.3,.9,.3,1);backface-visibility:visible}
+.leaf::before{content:"";position:absolute;inset:10px 10px 54px;border-radius:30px 30px 0 0;background:#fff8}.leaf::after{content:"";position:absolute;right:10px;bottom:36px;width:8px;height:8px;border-radius:50%;background:var(--o)}
+.shop:hover .leaf,.shop:focus-visible .leaf{transform:rotateY(-58deg)}.shop:active .leaf,.shop.in .leaf{transform:rotateY(-82deg)}
+.win svg{transition:transform .5s}.shop:hover .win svg{transform:scale(1.08)}
+.say{grid-column:1/-1;order:-1;color:#2b1024;padding-top:4px;min-height:3.4em}
+.road{background:#5b3a52;color:#fff;padding:26px max(5vw,16px) 40px}
+#view{display:none;position:fixed;inset:0;flex-direction:column;background:#fff;z-index:9}#view.on{display:flex}
+#bar{display:flex;align-items:center;gap:12px;background:#3b1230;color:#fff;padding:0 12px;font-size:14px}#bar a{padding:11px 4px;font-weight:700;margin-inline-end:auto}
+iframe{border:0;flex:1;width:100%}
+</style></head><body>
+<div id="home">
+<header class="top"><span class="logo" data-en="Khalid Alghamdi">خالد الغامدي</span><a href="../index.html" data-en="All work" style="padding:10px 0">كل الأعمال</a><button id="lang"></button></header>
+<main><div class="band intro"><div class="wrap"><h1 data-en="Pick your shop and try it">اختر محلك وجرّبه</h1>
+<p data-en="Each door opens a working website or app for that kind of business. Tap, order and book as your customer would.">كل باب يفتح موقعًا أو تطبيقًا يعمل لهذا النوع من الأعمال. اطلب واحجز كأنك زبون عندك.</p></div></div>
+<div class="street" id="street"></div></main>
+<footer class="road" data-en="These are samples. Shop names, prices and people are made up. The Albani Optical page is a design concept, not the shop's official website.">هذه نماذج للعرض. أسماء المحلات والأسعار والأشخاص من وحي الخيال. صفحة ألباني للبصريات تصميم مقترح وليست الموقع الرسمي للمحل.</footer>
+</div>
+<div id="view"><div id="bar"><a href="#home" data-en="All examples">كل النماذج</a><span data-en="Sample for demonstration">نموذج للعرض</span></div></div>
+<script src="demo.js"></script>
+<script>{
+const S=[
+['optical','ألباني للبصريات','Albani Optical','تجربة الإطارات، حجز فحص النظر، ومتابعة الطلب','Try frames, book an eye test, check an order','#00565b','#fff','#c9e6e3','<g fill="#fff8" stroke="#00565b" stroke-width="7"><circle cx="32" cy="50" r="23"/><circle cx="88" cy="50" r="23"/><path d="M55 46q5-7 10 0" fill="none"/></g>'],
+['restaurant','سفرة زعفران','Saffron Sofra','منيو بالباركود والطلب يوصل واتساب','QR menu with orders sent to WhatsApp','#c3261b','#ffe08a','#ffd05a','<ellipse cx="60" cy="72" rx="54" ry="12" fill="#c3261b"/><path d="M16 68q44-62 88 0z" fill="#f5a300"/><path d="M44 46q16-26 34 0 2 12-17 12t-17-12z" fill="#8a3b12"/>'],
+['cafe','قهوة سدرة','Sidra Coffee','المشروبات وبطاقة ولاء رقمية','Drinks and a digital stamp card','#2340c8','#ffd3da','#ffc4ce','<path d="M26 34h60l-7 52H33z" fill="#2340c8"/><path d="M84 44q22 0 14 18-6 10-18 8" fill="none" stroke="#2340c8" stroke-width="7"/><path d="M42 26q-6-8 0-16M58 26q-6-8 0-16M74 26q-6-8 0-16" fill="none" stroke="#e0788a" stroke-width="4"/>'],
+['barber','صالون موس','Moos Barbers','حجز الحلاق والوقت بدون اتصال','Pick a barber and a time, no calls','#14285c','#fff','#dfe6f5','<rect x="46" y="16" width="28" height="68" fill="#fff"/><path d="M46 34l28-18v14L46 48zM46 62l28-18v14L46 76z" fill="#d21f33"/><path d="M46 48l28-18v7L46 55zM46 76l28-18v7L46 83z" fill="#14285c"/><rect x="40" y="8" width="40" height="10" rx="5" fill="#14285c"/><rect x="40" y="82" width="40" height="10" rx="5" fill="#14285c"/>'],
+['clinic','عيادة ضحكة','Dahka Dental','اختيار مكان الألم وحجز الموعد','Tap where it hurts and book a visit','#e8505b','#fff','#ffdcd8','<path d="M36 14q12-6 24 2 12-8 24-2 18 10 10 38-4 14-8 32-4 12-12 2l-8-22q-6-8-12 0l-8 22q-8 10-12-2-4-18-8-32-8-28 10-38z" fill="#fff" stroke="#e8505b" stroke-width="5"/>'],
+['office','مكتب روشان للمحاماة','Roshan Law Office','موقع رسمي، الأوراق المطلوبة، وحجز استشارة','A formal site, papers to bring, consultations','#1d6a70','#fff','#e8ecea','<path d="M60 14v72M34 88h52M26 28h68" stroke="#1d6a70" stroke-width="6"/><path d="M10 58l16-30 16 30q-16 16-32 0zM78 58l16-30 16 30q-16 16-32 0z" fill="#b98046"/>'],
+['services','بيت تمام للصيانة','Tamam Home Repairs','حدد المشكلة وصوّرها واعرف السعر التقريبي','Show the problem, get a price range','#f0641e','#fff','#ffe1bf','<path d="M12 52L60 12l48 40v36H12z" fill="#f0641e"/><path d="M76 34a14 14 0 0 0-18 18L38 72l8 8 20-20a14 14 0 0 0 18-18l-9 8-7-7z" fill="#fff"/>'],
+['workshop','ورشة دوّار','Dawwar Garage','الزبون يتابع سيارته بدون اتصال','Customers follow their repair online','#c9142b','#fff','#dde2e6','<path d="M8 66q2-16 20-18l12-18q4-6 12-6h20q8 0 14 8l12 16q16 2 16 18v6H8z" fill="#c9142b"/><path d="M42 46l8-13h10v13zM66 46V33h8l10 13z" fill="#d9f1f5"/><circle cx="32" cy="74" r="11" fill="#2a2a30"/><circle cx="90" cy="74" r="11" fill="#2a2a30"/>'],
+['invoices','دفتر الفواتير','Daftar Invoices','فواتير وعملاء ودخل الشهر للمحلات الصغيرة','Invoices, clients and income for small shops','#5a2a82','#fff','#e6d8f3','<path d="M30 8h60v82l-10-7-10 7-10-7-10 7-10-7-10 7z" fill="#fff" stroke="#5a2a82" stroke-width="5"/><path d="M42 28h36M42 42h36M42 56h20" stroke="#5a2a82" stroke-width="5"/>']];
+ready(()=>{$('#street').innerHTML=S.map(s=>`<a class="shop" href="#${s[0]}" style="--c:${s[5]};--o:${s[6]};--w:${s[7]}"><div class="sign">${t(s[1],s[2])}</div><div class="awn"></div><div class="front"><p class="say">${t(s[3],s[4])}</p><div class="win"><svg viewBox="0 0 120 100" aria-hidden="true">${s[8]}</svg></div><div class="door"><div class="leaf"></div></div></div></a>`).join('')});
+const go=()=>{const id=location.hash.slice(1),ok=S.some(s=>s[0]===id);$('iframe')?.remove();$('#view').classList.toggle('on',ok);$('#home').inert=ok;document.body.style.overflow=ok?'hidden':'';
+if(ok){const f=document.createElement('iframe');f.src=id+'.html';f.title=S.find(s=>s[0]===id)[2];f.allow='clipboard-write';$('#view').append(f)}
+else{try{sessionStorage.clear();const l=localStorage.getItem('demo-lang');if(l&&l!==lang){lang=l;applyLang();renders.forEach(f=>f())}}catch{}}};
+addEventListener('hashchange',go);go();
+// On a tap or click the door swings fully open first, then the demo loads
+$('#street').addEventListener('click',e=>{const a=e.target.closest('.shop');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||matchMedia('(prefers-reduced-motion:reduce)').matches)return;e.preventDefault();a.classList.add('in');setTimeout(()=>{location.hash=a.hash;a.classList.remove('in')},380)});
+}</script></body></html>

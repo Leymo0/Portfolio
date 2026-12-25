@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Albani Optical concept</title>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="demo.css">
+<style>
+:root{--bg:#fff;--ink:#062f33;--pri:#00565b;--acc:#ff5f4c;--body:"Readex Pro";--r:26px;--topbg:#00565b;--topink:#fff;--line:#00565b55;--footink:#fff}
+.hero{background:#00565b;color:#fff;padding-top:24px}.hero .two{align-items:center;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.hero p{margin:16px 0 24px;max-width:42ch;font-size:18px}
+#chart{width:100%;display:block;background:#fff;border-radius:26px;touch-action:pan-y;cursor:grab}#chart text{font-family:"Readex Pro",sans-serif;font-weight:700;fill:#062f33;text-anchor:middle}
+.hint{font-size:15px;text-align:center;margin-top:8px}
+#frames{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:26px 20px;margin-top:24px}
+.fr{border:0;background:none;text-align:start;padding:0}.fr svg{display:block;width:100%;background:#e3f1f0;border-radius:26px;margin-bottom:10px}.fr[aria-pressed=true] svg{box-shadow:0 0 0 4px var(--acc)}
+.fr svg g{transition:transform .35s}.fr:hover svg g{transform:translateY(-8px) rotate(-2deg)}.fr span{display:flex;justify-content:space-between;gap:10px}
+.book{background:#ffe3dd}.order{background:#00565b;color:#fff}.order form{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin:20px 0}.order label{flex:1 1 200px}.order .btn{background:#ff5f4c;color:#2b0500}
+</style></head><body>
+<header class="top"><a class="logo" href="#top" data-en="Albani Optical">ألباني للبصريات</a><nav><a href="#shop" data-en="Frames">الإطارات</a><a href="#book" data-en="Eye test">فحص النظر</a><a href="#order" data-en="My order">طلبي</a></nav><button id="lang"></button></header>
+<main id="top">
+<section class="band hero"><div class="wrap two"><div><h1 data-en="See the difference before you visit">شوف الفرق قبل ما تزورنا</h1>
+<p data-en="Try the frames here, book your eye test, and check whether your glasses are ready without calling.">جرّب الإطارات من هنا، احجز فحص النظر، واعرف إذا نظارتك جاهزة بدون اتصال.</p>
+<div class="chips"><a class="btn" style="background:#ff5f4c;color:#2b0500" href="#book" data-en="Book an eye test">احجز فحص النظر</a><a class="btn alt" href="#order" data-en="Is my order ready?">هل طلبي جاهز؟</a></div></div>
+<div><svg id="chart" viewBox="0 0 600 430" tabindex="0" role="img" aria-label="Eye chart seen through glasses"></svg><p class="hint" id="wear"></p></div></div></section>
+<section class="band" id="shop"><div class="wrap"><h2 data-en="Choose a frame and see it on the chart">اختر إطارًا وشاهده على اللوحة</h2><div class="chips" id="kinds" style="margin-top:18px"></div><div id="frames"></div></div></section>
+<section class="band book" id="book"><div class="wrap two"><div class="stackf" style="align-content:start"><h2 data-en="Book an eye test">احجز فحص النظر</h2><p data-en="The test takes about 20 minutes. Bring your current glasses if you have them.">الفحص يأخذ حوالي 20 دقيقة. أحضر نظارتك الحالية إن وجدت.</p>
+<label><span data-en="Name">الاسم</span><input id="name" autocomplete="name"></label><label><span data-en="Mobile">الجوال</span><input id="mobile" inputmode="tel" dir="ltr" placeholder="05x xxx xxxx"></label></div>
+<div class="stackf"><h3 data-en="Day and time">اليوم والوقت</h3><div id="when"></div><p class="err" id="err" role="alert"></p><button class="btn" id="send" data-en="Book eye test">احجز الفحص</button></div></div></section>
+<section class="band order" id="order"><div class="wrap two"><div><h2 data-en="Is my order ready?">هل طلبي جاهز؟</h2><form id="find"><label><span data-en="Order number">رقم الطلب</span><input id="num" inputmode="numeric" value="1057" dir="ltr"></label><button class="btn" data-en="Check order">تحقق من الطلب</button></form><p data-en="Sample orders to try: 1042, 1057, 1063">أرقام للتجربة: 1042، 1057، 1063</p></div><div id="status" aria-live="polite"></div></div></section>
+</main><footer class="foot"><div class="wrap"><span data-en="Design concept, not the official Albani Optical website.">تصميم مقترح، وليس الموقع الرسمي لألباني للبصريات.</span><span data-en="Frames, prices and orders are samples.">الإطارات والأسعار والطلبات للعرض فقط.</span></div></footer>
+<script src="demo.js"></script><script>{
+const P={round:'M-80,0a80,80 0 1,0 160,0a80,80 0 1,0 -160,0z',square:'M-66,-62H70q18,0 17,18L80,44q-2,20 -22,20H-52q-20,0 -23,-20L-84,-42q-2,-20 18,-20z',cat:'M-78,-30Q-62,-58 0,-62Q60,-66 100,-84Q98,10 62,48Q20,78 -36,62Q-80,44 -78,-30z',pilot:'M-78,-50Q-10,-70 70,-56Q92,-50 88,-14Q78,70 10,84Q-50,84 -72,10Q-84,-36 -78,-50z'};
+const F=[['دائري كلاسيك','Classic round','round','#1b1b1f',320,'m'],['مربع عسلي','Honey square','square','#a5591b',380,'m'],['كات كلاسيك','Classic cat-eye','cat','#8c1238',410,'w'],['دائري ذهبي','Gold round','round','#b98a1d',450,'w'],['طيار شمسي','Pilot sunglasses','pilot','#3b3f45',520,'s'],['مربع شمسي','Square sunglasses','square','#111111',490,'s'],['أطفال مرن','Kids flexible','round','#1277d1',240,'k'],['أطفال مرح','Kids playful','square','#d6336c',240,'k']];
+const K=[['','الكل','All'],['m','رجالي','Men'],['w','نسائي','Women'],['k','أطفال','Kids'],['s','شمسي','Sun']];
+let kind='',cur=2,x=300,y=150;
+const lens=(f,tr='')=>[`translate(105,0)`,`translate(-105,0) scale(-1,1)`].map(m=>`<path d="${P[f[2]]}" transform="${tr} ${m}"/>`).join('');
+const glasses=f=>`<g fill="${f[5]==='s'?'#2a1a10aa':'#ffffff14'}" stroke="${f[3]}" stroke-width="13" stroke-linejoin="round">${lens(f)}<path d="M-28,-18Q0,-44 28,-18" fill="none"/><path d="M190,-38l26,6M-190,-38l-26,6" stroke-linecap="round"/></g><path d="M58,-34l34,-10M-150,-34l34,-10" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".75"/>`;
+const place=()=>{$('#g').setAttribute('transform',`translate(${x},${y})`);$$('#clip path').forEach((p,i)=>p.setAttribute('transform',`translate(${x},${y}) `+(i?'translate(-105,0) scale(-1,1)':'translate(105,0)')))};
+const chart=()=>{const L=t([['ن ظ ر',120,130],['و ا ض ح',72,235],['م ن ا ل ي و م',50,315],['و ك ل ي و م ب ع د ه',32,380]],[['S E E',118,135],['C L E A R',74,232],['F R O M T O D A Y',46,310],['A N D E V E R Y D A Y A F T E R',26,375]]);
+const T=L.map(l=>`<text x="300" y="${l[2]}" font-size="${l[1]}">${l[0]}</text>`).join('');
+$('#chart').innerHTML=`<defs><filter id="b" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="8"/></filter><clipPath id="clip">${lens(F[cur])}</clipPath></defs><g filter="url(#b)">${T}</g><g clip-path="url(#clip)"><rect width="600" height="430" fill="#fff"/>${T}</g><g id="g">${glasses(F[cur])}</g>`;place();
+$('#wear').textContent=t(`حرّك النظارة على اللوحة. الإطار: ${F[cur][0]}`,`Move the glasses over the chart. Frame: ${F[cur][1]}`)};
+ready(chart);
+const move=(a,b)=>{x=Math.max(190,Math.min(410,a));y=Math.max(90,Math.min(350,b));place()};
+let drag=false;const at=e=>{const r=$('#chart').getBoundingClientRect();move((e.clientX-r.left)/r.width*600,(e.clientY-r.top)/r.height*430)};
+$('#chart').addEventListener('pointerdown',e=>{drag=true;at(e)});$('#chart').addEventListener('pointermove',e=>{if(drag||e.pointerType==='mouse')at(e)});for(const n of['pointerup','pointercancel'])addEventListener(n,()=>drag=false);
+$('#chart').addEventListener('keydown',e=>{const k={ArrowLeft:[-20,0],ArrowRight:[20,0],ArrowUp:[0,-20],ArrowDown:[0,20]}[e.key];if(k){e.preventDefault();move(x+k[0],y+k[1])}});
+const shop=()=>{$('#kinds').innerHTML=K.map(k=>`<button class="chip" data-k="${k[0]}" aria-pressed="${k[0]===kind}">${t(k[1],k[2])}</button>`).join('');
+$('#frames').innerHTML=F.map((f,i)=>kind&&f[5]!==kind?'':`<button class="fr" data-i="${i}" aria-pressed="${i===cur}"><svg viewBox="-240 -115 480 230" aria-hidden="true">${glasses(f)}</svg><span><b>${t(f[0],f[1])}</b><span>${sar(f[4])}</span></span></button>`).join('')};
+ready(shop);
+$('#kinds').onclick=e=>{const b=e.target.closest('button');if(b){kind=b.dataset.k;shop()}};
+$('#frames').onclick=e=>{const b=e.target.closest('button');if(b){cur=+b.dataset.i;shop();chart();anim($('#g').firstElementChild,[{transform:'translateY(-90px) rotate(-9deg)',opacity:0},{transform:'none',opacity:1}],{duration:560});$('#chart').scrollIntoView({block:'center'})}};
+const w=picker($('#when'),{times:['10:00','11:00','12:00','16:30','17:30','18:30','19:30','20:30'],closed:[5]});
+$('#send').onclick=()=>{const n=$('#name').value.trim(),m=$('#mobile').value.trim();const er=!n?t('اكتب اسمك','Enter your name'):!/^(\+?966|0)?5\d{8}$/.test(m.replace(/\s/g,''))?t('اكتب رقم جوال سعودي مثل 0551234567','Enter a Saudi mobile such as 0551234567'):!w.time?t('اختر وقتًا','Choose a time'):'';$('#err').textContent=er;if(!er)message(t('طلب الحجز جاهز للإرسال','Your booking is ready to send'),t(`حجز فحص نظر\nالاسم: ${n}\nالجوال: ${m}\nالموعد: ${w.text()}\nالإطار الذي أعجبني: ${F[cur][0]}`,`Eye test booking\nName: ${n}\nMobile: ${m}\nTime: ${w.text()}\nFrame I liked: ${F[cur][1]}`))};
+const O={1042:3,1057:1,1063:0},ST=[['استلمنا الطلب','Order received'],['العدسات في المعمل','Lenses in the lab'],['تركيب وفحص الجودة','Fitting and quality check'],['جاهز للاستلام','Ready to collect']];
+const show=()=>{const s=O[$('#num').value.trim()];$('#status').innerHTML=s===undefined?`<h3>${t('لم نجد هذا الرقم','No order with that number')}</h3><p>${t('الرقم مكتوب أعلى الفاتورة، من 4 أرقام.','It is the 4-digit number at the top of your receipt.')}</p>`:`<ol class="steps">${ST.map((a,i)=>`<li class="${i<s||s===3?'done':i===s?'now':''}">${t(a[0],a[1])}</li>`).join('')}</ol>`};
+ready(show);$('#find').onsubmit=e=>{e.preventDefault();show();$$('#status li').forEach((l,i)=>anim(l,[{transform:`translateX(${t(24,-24)}px)`,opacity:0},{transform:'none'}],{delay:i*90,fill:'backwards'}))};
+}</script></body></html>

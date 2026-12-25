@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Restaurant QR menu</title>
+<link href="https://fonts.googleapis.com/css2?family=Rakkas&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="demo.css">
+<style>
+:root{--bg:#ffc62e;--ink:#3a0d06;--pri:#c3261b;--acc:#7a120a;--body:Tajawal;--head:Rakkas;--r:8px;--line:#3a0d0655;--footink:#ffe9b0}
+body{padding-bottom:84px;font-size:17px}.logo{font-size:28px!important;font-weight:400!important}h1,h2{font-weight:400}h1{font-size:clamp(46px,9vw,84px);line-height:1}
+.hero{overflow:hidden;padding-block:20px 40px}.hero .wrap{display:grid;grid-template-columns:1fr minmax(0,46%);align-items:center;gap:20px}.hero svg{width:135%;margin-inline-end:-35%;display:block}
+.hero p{margin:14px 0 20px;font-size:19px;max-width:34ch}
+.cats{position:sticky;top:64px;z-index:4;background:#c3261b;color:#fff;display:flex;overflow-x:auto;padding:0 max(5vw,16px)}.cats a{flex:none;padding:12px 16px;text-decoration:none;font-weight:700}.cats a:hover{background:#7a120a}
+#menu{background:#fff;padding-top:8px}#menu h2{margin:32px 0 8px;font-size:36px;scroll-margin-top:130px}
+.items{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));column-gap:48px}
+.it{display:grid;grid-template-columns:104px 1fr auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1.5px solid #3a0d0622}.it svg{width:104px;display:block}.it svg{transition:transform .5s}.it:hover svg{transform:rotate(22deg)}#cart span{transform-origin:center}.it p{font-size:15px;line-height:1.45}.it b{color:#a81d13}
+.q{display:flex;align-items:center;gap:4px}.q button{width:44px;height:44px;border:0;border-radius:50%;background:#c3261b;color:#fff;font-size:24px;line-height:1}.q button.m{background:#ffe3a0;color:#3a0d06}.q span{min-width:24px;text-align:center;font-weight:700}
+#cart{position:fixed;inset:auto 0 0;z-index:6;background:#3a0d06;color:#fff;padding:12px max(5vw,16px);display:flex;align-items:center;gap:16px}#cart span{margin-inline-end:auto;font-weight:700}
+@media(max-width:620px){.hero .wrap{grid-template-columns:1fr}.hero svg{width:100%;margin:-10px 0 -120px}}
+</style></head><body>
+<header class="top"><a class="logo" href="#top" data-en="Saffron Sofra">سفرة زعفران</a><button id="lang"></button></header>
+<main id="top"><section class="band hero"><div class="wrap"><div><h1 data-en="Rice, fire and saffron">رز ونار وزعفران</h1><p data-en="Scan the code on your table, choose your food, and the order goes straight to the kitchen.">امسح الباركود على طاولتك، اختر أكلك، والطلب يوصل المطبخ مباشرة.</p><div class="chips" id="mode"></div></div><svg id="big" viewBox="0 0 200 200" aria-hidden="true"></svg></div></section>
+<nav class="cats" id="cats"></nav><section class="band" id="menu"><div class="wrap"><div id="list"></div><label style="margin-top:28px"><span data-en="Note for the kitchen">ملاحظة للمطبخ</span><input id="note" placeholder="مثال: بدون بصل" data-pen="For example: no onions"></label></div></section></main>
+<footer class="foot"><div class="wrap"><span data-en="Open daily, 12 PM to 1 AM">يوميًا من 12 ظهرًا حتى 1 صباحًا</span><span data-en="Sample restaurant. Name and prices are made up.">مطعم للعرض. الاسم والأسعار من وحي الخيال.</span></div></footer>
+<div id="cart"><span id="sum" aria-live="polite"></span><button class="btn" id="send" data-en="Review order">راجع الطلب</button></div>
+<script src="demo.js"></script><script>{
+// Plates are drawn, not photographed: base food colour, topping colour, topping count
+const M=[['رز ولحوم','Rice and meat',[['كبسة دجاج','Chicken kabsa','رز بهارات، نصف دجاجة، صلصة دقوس','Spiced rice, half chicken, daqoos sauce',32,'#f08a1d','#8a3b12',4],['مندي لحم','Lamb mandi','لحم مدخن على رز بالزعفران','Smoked lamb on saffron rice',58,'#f7b733','#5e2410',5],['مظبي دجاج','Chicken madhbi','دجاج على الحجر مع رز أبيض','Stone-grilled chicken, white rice',35,'#fff3d1','#b3561b',4]]],
+['مشاوي','Grills',[['مشكل مشاوي','Mixed grill','كباب، شيش طاووق، أوصال','Kebab, shish tawook, lamb cubes',62,'#e9c08a','#7a2d10',8],['كباب لحم','Lamb kebab','أربعة أسياخ مع خبز التنور','Four skewers with tannour bread',44,'#edcf9d','#6b260e',6]]],
+['مقبلات','Starters',[['حمص','Hummus','طحينة وزيت زيتون','Tahini and olive oil',14,'#ead09a','#c79a35',3],['سلطة عربية','Arabic salad','طماطم وخيار وليمون','Tomato, cucumber, lemon',12,'#6fae3c','#d8321f',9],['سمبوسة','Sambosa','خمس حبات باللحم أو الجبن','Five pieces, meat or cheese',12,'#fff0cf','#d98a24',5]]],
+['حلى ومشروبات','Sweets and drinks',[['كنافة بالجبن','Cheese kunafa','ساخنة مع القطر والفستق','Warm, with syrup and pistachio',22,'#f28c1a','#5f8f2a',10],['لبن','Laban','بارد','Chilled',6,'#ffffff','#e6eef2',2]]]];
+const A=M.flatMap(m=>m[2]),q=A.map((_,i)=>i===0?1:i===5?1:0);let mode='t';
+const plate=(d,s=1)=>{let g='';for(let i=0;i<70;i++){const a=i*2.4,r=Math.sqrt(i/70)*62;g+=`<ellipse cx="${100+Math.cos(a)*r}" cy="${100+Math.sin(a)*r}" rx="5" ry="1.8" transform="rotate(${i*47} ${100+Math.cos(a)*r} ${100+Math.sin(a)*r})" fill="${i%3?'#fff6':'#0001'}"/>`}
+let p='';for(let i=0;i<d[7];i++){const a=i/d[7]*6.28+.5,r=d[7]>1?34:0,X=100+Math.cos(a)*r,Y=100+Math.sin(a)*r,z=d[7]>7?11:19;p+=`<g transform="rotate(${i*63} ${X} ${Y})"><ellipse cx="${X+2}" cy="${Y+4}" rx="${z}" ry="${z*.62}" fill="#0003"/><ellipse cx="${X}" cy="${Y}" rx="${z}" ry="${z*.62}" fill="${d[6]}"/><path d="M${X-z*.6} ${Y-z*.2}q${z*.6} ${-z*.35} ${z*1.1} 0" stroke="#fff7" stroke-width="2.5" fill="none"/></g>`}
+return `<circle cx="104" cy="107" r="90" fill="#0002"/><circle cx="100" cy="100" r="90" fill="#fff"/><circle cx="100" cy="100" r="90" fill="none" stroke="#c3261b" stroke-width="4" stroke-dasharray="3 9"/><circle cx="100" cy="100" r="74" fill="#f3eadb"/><circle cx="100" cy="100" r="67" fill="${d[5]}"/>${g}${p}<path d="M94 92q-10-14 2-20 8 8 2 20zM108 108q14-6 18 6-12 4-18-6z" fill="#3f8a2b"/>`};
+$('#big').innerHTML=plate(A[1]);
+const bar=()=>{const n=q.reduce((a,b)=>a+b,0);$('#sum').textContent=n?t(`${n===1?"صنف واحد":n===2?"صنفان":n<11?n+" أصناف":n+" صنفًا"}، ${sar(tot())}`,`${n} ${n===1?'item':'items'}, ${sar(tot())}`):t('أضف أول صنف من القائمة','Add your first dish from the menu');$('#send').disabled=!n};
+const tot=()=>q.reduce((s,n,i)=>s+n*A[i][4],0);
+const draw=()=>{$('#mode').innerHTML=[['t','طاولة 7','Table 7'],['p','استلام من المطعم','Pick up']].map(m=>`<button class="chip" data-m="${m[0]}" aria-pressed="${m[0]===mode}">${t(m[1],m[2])}</button>`).join('');
+$('#cats').innerHTML=M.map((m,i)=>`<a href="#c${i}">${t(m[0],m[1])}</a>`).join('');let k=0;
+$('#list').innerHTML=M.map((m,i)=>`<h2 id="c${i}">${t(m[0],m[1])}</h2><div class="items">${m[2].map(d=>{const j=k++;return `<div class="it"><svg viewBox="0 0 200 200" aria-hidden="true">${plate(d)}</svg><div><h3>${t(d[0],d[1])}</h3><p>${t(d[2],d[3])}</p><b>${sar(d[4])}</b></div><div class="q" id="q${j}"></div></div>`}).join('')}</div>`).join('');q.forEach((_,i)=>qty(i));bar()};
+const fly=p=>{if(calm)return;const a=p.getBoundingClientRect(),b=$('#sum').getBoundingClientRect(),c=p.cloneNode(true);c.style.cssText=`position:fixed;left:${a.left}px;top:${a.top}px;width:${a.width}px;z-index:7;pointer-events:none`;document.body.append(c);const x=b.left+b.width/2-a.left-a.width/2,y=b.top-a.top-a.height/3;c.animate([{transform:'none'},{transform:`translate(${x*.45}px,${Math.min(y*.3,0)-70}px) scale(.9) rotate(90deg)`,offset:.45},{transform:`translate(${x}px,${y}px) scale(.2) rotate(220deg)`}],{duration:620,easing:'ease-in'}).onfinish=()=>{c.remove();bump($('#sum'))}};
+const qty=i=>{$('#q'+i).innerHTML=(q[i]?`<button class="m" data-i="${i}" data-n="-1" aria-label="${t('أنقص','Remove one')}">−</button><span>${q[i]}</span>`:'')+`<button data-i="${i}" data-n="1" aria-label="${t('أضف','Add')} ${t(A[i][0],A[i][1])}">+</button>`};
+ready(draw);
+$('#list').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;q[i]=Math.max(0,q[i]+ +b.dataset.n);qty(i);bar();if(+b.dataset.n>0)fly($('#q'+i).closest('.it').querySelector('svg'));anim($(`#q${i} span`),[{transform:`translateY(${b.dataset.n>0?14:-14}px)`,opacity:0},{transform:'none',opacity:1}],{duration:260});$(`#q${i} [data-n="${q[i]?b.dataset.n:1}"]`).focus()};
+$('#mode').onclick=e=>{const b=e.target.closest('button');if(b){mode=b.dataset.m;$$('#mode button').forEach(x=>x.setAttribute('aria-pressed',x===b))}};
+$('#send').onclick=()=>{const n=$('#note').value.trim();message(t('طلبك جاهز للإرسال','Your order is ready to send'),[mode==='t'?t('طلب جديد، طاولة 7','New order, table 7'):t('طلب جديد، استلام','New order, pick up'),...q.flatMap((c,i)=>c?[`${c} × ${t(A[i][0],A[i][1])}: ${sar(c*A[i][4])}`]:[]),t('المجموع: ','Total: ')+sar(tot()),...(n?[t('ملاحظة: ','Note: ')+n]:[])].join('\n'))};
+}</script></body></html>
