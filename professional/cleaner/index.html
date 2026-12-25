@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Spreadsheet cleaner</title>
+<meta name="format-detection" content="telephone=no,date=no,address=no,email=no"><title>Spreadsheet cleaner</title>
 <meta name="description" content="Paste or open a CSV file and fix duplicates, dates, phone numbers, prices and VAT, with a record of every change. Runs in your browser.">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../shops/demo.css">
@@ -13,7 +13,7 @@
 .grid{overflow:auto;max-height:480px;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px}th,td{border:1px solid #10231c22;padding:8px 12px;text-align:start;white-space:nowrap}th{background:#e5efe9;position:sticky;top:0}
 td.fix{background:#fff0b3}td.fix s{color:#8a4b00;margin-inline-end:8px}td.miss{background:#ffd9d2}tr.dup td{color:#8a8f8c;text-decoration:line-through;background:#f1f1f1}
 #log{margin:14px 0 0;padding:0;list-style:none;max-height:340px;overflow:auto}#log li{padding:9px 0;border-bottom:1px solid #10231c22}
-textarea{direction:ltr;font-size:14px!important}
+textarea{direction:ltr}
 </style></head><body>
 <header class="top"><a class="logo" href="../index.html" data-en="Spreadsheet cleaner">منظف الجداول</a><a href="../index.html" data-en="All work" style="padding:10px 0">كل الأعمال</a><button id="lang"></button></header>
 <main><section class="band head"><div class="wrap"><h1 style="font-size:clamp(28px,4.4vw,44px)" id="say" aria-live="polite"></h1><p data-en="The file stays on your device. Nothing is uploaded.">الملف يبقى في جهازك ولا يُرفع لأي مكان.</p><div class="tot" id="tot"></div></div></section>

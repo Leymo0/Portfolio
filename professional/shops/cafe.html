@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cafe loyalty card</title>
+<meta name="format-detection" content="telephone=no,date=no,address=no,email=no"><title>Cafe loyalty card</title>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="demo.css">
 <style>
@@ -17,7 +17,7 @@ h1{font-size:clamp(40px,7vw,68px);line-height:1.05;font-weight:800}
 .ink{position:absolute;inset:-3px;border-radius:50%;background:#e0344f;display:grid;place-items:center;transform:scale(0);opacity:0;transition:transform .3s,opacity .3s}.ink svg{width:62%}.st.on .ink{transform:rotate(var(--a));opacity:1;transition:none}
 .st.free{border-style:solid;border-color:#e0344f;color:#b01c35;font-size:15px}.st.free.go{background:#e0344f;color:#fff;animation:hop .7s 4}@keyframes hop{40%{transform:translateY(-9px) rotate(-6deg)}70%{transform:rotate(5deg)}}
 .menu{background:#fff}.row{display:flex;align-items:baseline;gap:10px;padding:12px 0;font-size:18px}.row i{flex:1;border-bottom:3px dotted #2340c855}
-@media(max-width:680px){.hero .wrap{grid-template-columns:1fr}.mug{height:290px;max-width:340px}}
+@media(max-width:680px){.hero .wrap{grid-template-columns:1fr}.mug{height:290px;max-width:340px}#info{min-height:0;margin-top:12px}}
 </style></head><body>
 <header class="top"><a class="logo" href="#top" data-en="Sidra Coffee">قهوة سدرة</a><nav><a href="#card" data-en="My card">بطاقتي</a><a href="#menu" data-en="Menu">القائمة</a></nav><button id="lang"></button></header>
 <main id="top"><section class="band hero"><div class="wrap"><div><h1 data-en="What is in your cup?">وش داخل كوبك؟</h1><p data-en="Tap a drink to see how we build it.">اضغط على المشروب وشوف كيف نحضّره.</p><div class="chips" id="drinks"></div><p id="info" aria-live="polite"></p></div><div class="mug"><div class="glass" id="glass"></div></div></div></section>

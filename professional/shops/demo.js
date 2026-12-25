@@ -74,17 +74,22 @@ function picker(el, { times, closed = [], key = () => 0, change = () => {} }) {
   return st;
 }
 
+const canSend = f => { try { return !!f.length && navigator.canShare?.({ files: f }); } catch { return false; } };
 // Shows the exact message the business would receive, ready to open in WhatsApp
-function message(title, text) {
+function message(title, text, files = []) {
   let d = $('#msg');
   if (!d) { d = document.createElement('dialog'); d.id = 'msg'; document.body.append(d); }
-  d.innerHTML = `<h3>${esc(title)}</h3><pre dir="auto">${esc(text)}</pre><div class="chips">
+  d.innerHTML = `<h3>${esc(title)}</h3><pre dir="auto">${esc(text)}</pre><div class="chips">${canSend(files) ? `<button class="btn wa" id="share">${t('أرسل مع الصور', 'Send with photos')}</button>` : ''}
     <a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(text)}">${t('افتح في واتساب', 'Open in WhatsApp')}</a>
     <button class="btn alt" id="copy">${t('انسخ', 'Copy')}</button><button class="btn alt" id="shut">${t('إغلاق', 'Close')}</button></div>`;
   $('#shut', d).onclick = () => d.close();
   $('#copy', d).onclick = async e => {
     try { await navigator.clipboard.writeText(text); e.target.textContent = t('تم النسخ', 'Copied'); }
     catch { getSelection().selectAllChildren($('pre', d)); }
+  };
+  if ($('#share', d)) $('#share', d).onclick = async e => {
+    try { await navigator.share({ files, text }); }
+    catch (x) { if (x.name !== 'AbortError') e.target.replaceWith(Object.assign(document.createElement('p'), { textContent: t('لم تُرفق الصور هنا. افتح واتساب ثم أضفها في المحادثة.', 'Photos could not be attached here. Open WhatsApp and add them in the chat.') })); }
   };
   d.showModal();
 }

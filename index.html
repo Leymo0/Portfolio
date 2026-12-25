@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>leymo.codes</title>
+<meta name="format-detection" content="telephone=no,date=no,address=no,email=no"><title>leymo.codes</title>
 <meta name="description" content="Two sides of one portfolio: working website and app demos for businesses, and hobby projects for games.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@500&family=Instrument+Sans:wght@500;600&family=Jersey+15&display=swap" rel="stylesheet">
 <style>
 @view-transition{navigation:auto}
-*{box-sizing:border-box}html,body{height:100%}body{margin:0;background:#1b1233;font:17px/1.5 "Instrument Sans",system-ui,sans-serif;overflow:hidden}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}a,button{touch-action:manipulation}*{box-sizing:border-box}html,body{height:100%}body{margin:0;background:#1b1233;font:17px/1.5 "Instrument Sans",system-ui,sans-serif;overflow:hidden}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 main{display:flex;height:100vh;height:100dvh}
 .side{flex:1 1 0;min-width:0;min-height:0;position:relative;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(22px,4vw,56px);transition:flex-grow .6s cubic-bezier(.6,0,.2,1)}
@@ -19,9 +19,9 @@ main{display:flex;height:100vh;height:100dvh}
 canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;transition:transform .8s}
 .pics{position:absolute;inset:0 0 34% 0;transition:opacity .3s}.pics img{position:absolute;width:min(62%,520px);border-radius:8px;box-shadow:0 14px 40px #14171a38;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
 .pics img:nth-child(1){left:7%;top:12%}.pics img:nth-child(2){left:30%;top:27%}.pics img:nth-child(3){left:46%;top:44%}
-@media(hover:hover){main:hover .side:hover{flex-grow:1.28}.pro:hover img:nth-child(1){transform:translate(-10px,-12px)}.pro:hover img:nth-child(3){transform:translate(12px,12px)}.hob:hover canvas{transform:scale(1.04)}}
+@media(hover:hover){main:hover .side:hover{flex-grow:1.28}@media(hover:hover){.pro:hover img:nth-child(1){transform:translate(-10px,-12px)}}@media(hover:hover){.pro:hover img:nth-child(3){transform:translate(12px,12px)}}@media(hover:hover){.hob:hover canvas{transform:scale(1.04)}}}
 main.go .side{flex-grow:.00001!important;padding-inline:0}main.go .side.pick{flex-grow:1!important}main.go .txt,main.go .pics{opacity:0}
-@media(max-width:700px){main{flex-direction:column}.side{padding:22px}main.go .side{padding-block:0}.pics{inset:0 0 40% 0}.pics img{width:50%}.pics img:nth-child(2){top:20%}.pics img:nth-child(3){top:30%}.txt b{font-size:46px}.hob b{font-size:60px}}
+@media(max-width:700px){main{flex-direction:column}.side{padding:22px}main.go .side{padding-block:0}.pics{inset:0}.pics img{width:min(40%,30vh)}.pics img:nth-child(1){left:6%;top:14px}.pics img:nth-child(2){left:29%;top:32px}.pics img:nth-child(3){left:52%;top:50px}.txt b{font-size:46px}.hob b{font-size:60px}}
 @media(max-height:560px){.pics{opacity:.25}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Business demo sites</title>
+<meta name="format-detection" content="telephone=no,date=no,address=no,email=no"><title>Business demo sites</title>
 <meta name="claude:search" content="A street of nine shopfronts, each opening a working one-page sample website: optical shop, restaurant, cafe, barber, dental clinic, law office, home services, car workshop and an invoice app. Arabic first with an English switch. A web design portfolio for showing to business owners.">
 <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="demo.css">
@@ -12,18 +12,18 @@ h1{font-weight:400;font-size:clamp(40px,8vw,72px);line-height:1.05}
 .street{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:34px 0;padding:0 max(3vw,12px)}
 .shop{display:grid;grid-template-rows:auto auto 1fr;text-decoration:none;background:var(--w);border-bottom:14px solid #5b3a52;outline-offset:-4px}
 .sign{background:var(--c);color:var(--o);padding:14px 16px 10px;font:400 27px/1.15 Lalezar,Tajawal,sans-serif;text-align:center}
-.awn{height:40px;background:repeating-linear-gradient(90deg,var(--c) 0 29px,#fff 29px 58px);-webkit-mask:radial-gradient(circle at 14.5px 24px,#000 14.5px,#0000 15px) 0 0/29px 100%,linear-gradient(#000 0 0) 0 0/100% 24px no-repeat;mask:radial-gradient(circle at 14.5px 24px,#000 14.5px,#0000 15px) 0 0/29px 100%,linear-gradient(#000 0 0) 0 0/100% 24px no-repeat;transition:height .25s}
-.shop:hover .awn{height:52px}
+.awn{height:40px;background:repeating-linear-gradient(90deg,var(--c) 0 29px,#fff 29px 58px);-webkit-mask:radial-gradient(circle at 14.5px 24px,#000 14.5px,#0000 15px) 0 0/29px 100%,linear-gradient(#000 0 0) 0 0/100% 24px no-repeat;mask:radial-gradient(circle at 14.5px 24px,#000 14.5px,#0000 15px) 0 0/29px 100%,linear-gradient(#000 0 0) 0 0/100% 24px no-repeat;transition:height .25s}@media(hover:hover){
+.shop:hover .awn{height:52px}}
 .front{display:grid;grid-template-columns:1fr 78px;gap:14px;padding:8px 16px 0;align-items:end}
 .win{background:linear-gradient(135deg,#fff,#d9f1f5);border:5px solid var(--c);height:128px;display:grid;place-items:center}.win svg{height:96px;max-width:96%}
 .door{height:142px;border-radius:39px 39px 0 0;position:relative;perspective:420px;background:radial-gradient(circle at 50% 38%,#fff3c4,#ffc861 60%,#b9762a);box-shadow:inset 0 0 0 5px var(--c)}
 .leaf{position:absolute;inset:0;border-radius:inherit;background:var(--c);transform-origin:0 50%;transition:transform .7s cubic-bezier(.3,.9,.3,1);backface-visibility:visible}
-.leaf::before{content:"";position:absolute;inset:10px 10px 54px;border-radius:30px 30px 0 0;background:#fff8}.leaf::after{content:"";position:absolute;right:10px;bottom:36px;width:8px;height:8px;border-radius:50%;background:var(--o)}
-.shop:hover .leaf,.shop:focus-visible .leaf{transform:rotateY(-58deg)}.shop:active .leaf,.shop.in .leaf{transform:rotateY(-82deg)}
-.win svg{transition:transform .5s}.shop:hover .win svg{transform:scale(1.08)}
+.leaf::before{content:"";position:absolute;inset:10px 10px 54px;border-radius:30px 30px 0 0;background:#fff8}.leaf::after{content:"";position:absolute;right:10px;bottom:36px;width:8px;height:8px;border-radius:50%;background:var(--o)}.shop:focus-visible .leaf{transform:rotateY(-58deg)}@media(hover:hover){
+.shop:hover .leaf{transform:rotateY(-58deg)}}.shop.peek .leaf{transform:rotateY(-48deg)}.shop:active .leaf,.shop.in .leaf{transform:rotateY(-82deg)}
+.win svg{transition:transform .5s}@media(hover:hover){.shop:hover .win svg{transform:scale(1.08)}}
 .say{grid-column:1/-1;order:-1;color:#2b1024;padding-top:4px;min-height:3.4em}
 .road{background:#5b3a52;color:#fff;padding:26px max(5vw,16px) 40px}
-#view{display:none;position:fixed;inset:0;flex-direction:column;background:#fff;z-index:9}#view.on{display:flex}
+#view{display:none;position:fixed;inset:0;flex-direction:column;background:#fff;z-index:9}#view.on{display:flex;height:100vh;height:100dvh}
 #bar{display:flex;align-items:center;gap:12px;background:#3b1230;color:#fff;padding:0 12px;font-size:14px}#bar a{padding:11px 4px;font-weight:700;margin-inline-end:auto}
 iframe{border:0;flex:1;width:100%}
 </style></head><body>
@@ -47,7 +47,8 @@ const S=[
 ['services','بيت تمام للصيانة','Tamam Home Repairs','حدد المشكلة وصوّرها واعرف السعر التقريبي','Show the problem, get a price range','#f0641e','#fff','#ffe1bf','<path d="M12 52L60 12l48 40v36H12z" fill="#f0641e"/><path d="M76 34a14 14 0 0 0-18 18L38 72l8 8 20-20a14 14 0 0 0 18-18l-9 8-7-7z" fill="#fff"/>'],
 ['workshop','ورشة دوّار','Dawwar Garage','الزبون يتابع سيارته بدون اتصال','Customers follow their repair online','#c9142b','#fff','#dde2e6','<path d="M8 66q2-16 20-18l12-18q4-6 12-6h20q8 0 14 8l12 16q16 2 16 18v6H8z" fill="#c9142b"/><path d="M42 46l8-13h10v13zM66 46V33h8l10 13z" fill="#d9f1f5"/><circle cx="32" cy="74" r="11" fill="#2a2a30"/><circle cx="90" cy="74" r="11" fill="#2a2a30"/>'],
 ['invoices','دفتر الفواتير','Daftar Invoices','فواتير وعملاء ودخل الشهر للمحلات الصغيرة','Invoices, clients and income for small shops','#5a2a82','#fff','#e6d8f3','<path d="M30 8h60v82l-10-7-10 7-10-7-10 7-10-7-10 7z" fill="#fff" stroke="#5a2a82" stroke-width="5"/><path d="M42 28h36M42 42h36M42 56h20" stroke="#5a2a82" stroke-width="5"/>']];
-ready(()=>{$('#street').innerHTML=S.map(s=>`<a class="shop" href="#${s[0]}" style="--c:${s[5]};--o:${s[6]};--w:${s[7]}"><div class="sign">${t(s[1],s[2])}</div><div class="awn"></div><div class="front"><p class="say">${t(s[3],s[4])}</p><div class="win"><svg viewBox="0 0 120 100" aria-hidden="true">${s[8]}</svg></div><div class="door"><div class="leaf"></div></div></div></a>`).join('')});
+const peek='IntersectionObserver'in window&&matchMedia('(hover:none)').matches?new IntersectionObserver(a=>a.forEach(x=>x.target.classList.toggle('peek',x.isIntersecting)),{rootMargin:'-38% 0px -38% 0px'}):null;
+ready(()=>{$('#street').innerHTML=S.map(s=>`<a class="shop" href="#${s[0]}" style="--c:${s[5]};--o:${s[6]};--w:${s[7]}"><div class="sign">${t(s[1],s[2])}</div><div class="awn"></div><div class="front"><p class="say">${t(s[3],s[4])}</p><div class="win"><svg viewBox="0 0 120 100" aria-hidden="true">${s[8]}</svg></div><div class="door"><div class="leaf"></div></div></div></a>`).join('');if(peek)$$('.shop').forEach(e=>peek.observe(e))});
 const go=()=>{const id=location.hash.slice(1),ok=S.some(s=>s[0]===id);$('iframe')?.remove();$('#view').classList.toggle('on',ok);$('#home').inert=ok;document.body.style.overflow=ok?'hidden':'';
 if(ok){const f=document.createElement('iframe');f.src=id+'.html';f.title=S.find(s=>s[0]===id)[2];f.allow='clipboard-write';$('#view').append(f)}
 else{try{sessionStorage.clear();const l=localStorage.getItem('demo-lang');if(l&&l!==lang){lang=l;applyLang();renders.forEach(f=>f())}}catch{}}};

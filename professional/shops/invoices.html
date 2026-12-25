@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Small shop invoices</title>
+<meta name="format-detection" content="telephone=no,date=no,address=no,email=no"><title>Small shop invoices</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="demo.css">
 <style>
@@ -13,7 +13,7 @@ main{background:#fff;min-height:70vh}.new{display:grid;grid-template-columns:min
 .inv{padding:14px 0;border-bottom:1px solid #5a2a8233;align-items:center}.inv span:last-child{font-weight:800;text-align:end}
 #bars{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(6px,2vw,22px);height:300px;align-items:end;margin-top:24px}#bars div{display:grid;align-content:end;height:100%;text-align:center;font-size:14px}#bars i{display:block;background:#b48ad3;border-radius:6px 6px 0 0;margin-block:4px}#bars div:last-child i{background:#f08a00}
 .huge{font-size:clamp(36px,7vw,60px);font-weight:800;line-height:1.2}
-@media(max-width:800px){.new{grid-template-columns:1fr}}@media(max-width:460px){.line{grid-template-columns:1fr 1fr 44px}.line label:first-child{grid-column:1/-1}}
+@media(max-width:800px){.new{grid-template-columns:1fr}}@media(max-width:460px){.tabs{gap:3px;padding-inline:12px}.tabs button{flex:1 1 auto;padding:0 8px;font-size:14px}.line{grid-template-columns:1fr 1fr 44px}.line label:first-child{grid-column:1/-1}}
 </style></head><body>
 <header class="top"><span class="logo" data-en="Daftar Invoices">دفتر الفواتير</span><button id="lang"></button></header>
 <div class="tabs" role="tablist" id="tabs"></div>
