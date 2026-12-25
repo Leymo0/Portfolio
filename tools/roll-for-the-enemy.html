@@ -6,35 +6,35 @@
 <title>Roll for the Enemy — custom lobby champion assigner</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Cinzel:wght@700;900&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#171128;
-  --ink-2:#211838;
-  --surface:#2A1F49;
-  --line:#3E2F66;
-  --text:#EFE9FF;
-  --muted:#9E90C4;
-  --safe:#48D9C4;
-  --spicy:#FF5B8F;
-  --chaos:#FFC24B;
-  --display:"Barlow Condensed","Arial Narrow",Impact,sans-serif;
-  --body:"IBM Plex Sans",system-ui,sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,monospace;
+  --ink:#06121d;
+  --ink-2:#0c2233;
+  --surface:#143a54;
+  --line:#6d5a2c;
+  --text:#f3ead2;
+  --muted:#b3bfc4;
+  --safe:#2ed3c2;
+  --spicy:#ff7f91;
+  --chaos:#f2b73c;
+  --display:"Cinzel",Georgia,serif;
+  --body:"Barlow",system-ui,sans-serif;
+  --mono:"Barlow",system-ui,sans-serif;
 }
 *{box-sizing:border-box}
 html,body{margin:0}
 body{
   background:
-    radial-gradient(1100px 520px at 12% -8%, #33235C 0%, transparent 62%),
-    radial-gradient(900px 480px at 92% 4%, #2B2050 0%, transparent 60%),
+    radial-gradient(1100px 520px at 12% -8%, #12405a 0%, transparent 62%),
+    radial-gradient(900px 480px at 92% 4%, #0d2f47 0%, transparent 60%),
     var(--ink);
   color:var(--text);font-family:var(--body);font-size:16px;line-height:1.5;
   min-height:100vh;padding:28px 20px 72px;
 }
 .wrap{max-width:1060px;margin:0 auto}
 .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
-h1{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(46px,10vw,96px);line-height:.86;letter-spacing:-.015em;margin:0 0 14px}
+h1{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(38px,8vw,78px);line-height:.86;letter-spacing:-.015em;margin:0 0 14px}
 h1 em{font-style:normal;color:var(--spicy)}
 .lede{max-width:56ch;color:var(--muted);margin:0 0 34px;font-size:15px}
 .label{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:12px;margin:0 0 12px}
@@ -42,7 +42,7 @@ h1 em{font-style:normal;color:var(--spicy)}
 
 .roles{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:26px}
 .role{background:var(--ink-2);border:1px solid var(--line);border-radius:10px;padding:14px 10px 11px;cursor:pointer;color:var(--text);text-align:left;transition:border-color .15s,background .15s,transform .12s}
-.role:hover{border-color:#5B4791;transform:translateY(-2px)}
+.role:hover{border-color:#d9ae52;transform:translateY(-2px)}
 .role .rn{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:26px;line-height:1;display:block}
 .role .rc{font-family:var(--mono);font-size:10.5px;color:var(--muted);letter-spacing:.08em}
 .role[aria-pressed="true"]{background:var(--surface);border-color:var(--safe)}
@@ -56,20 +56,20 @@ h1 em{font-style:normal;color:var(--spicy)}
 .chip[data-f="x"][aria-pressed="true"]{color:var(--spicy)}
 .toggle{display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);cursor:pointer;user-select:none}
 .toggle input{accent-color:var(--safe);width:15px;height:15px;cursor:pointer}
-.roll{margin-left:auto;border:0;cursor:pointer;background:var(--safe);color:#0F0B1C;font-family:var(--display);font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:23px;padding:11px 30px 9px;border-radius:8px;transition:filter .15s,transform .12s}
+.roll{margin-left:auto;border:0;cursor:pointer;background:#d9ae52;color:#0F0B1C;font-family:var(--display);font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:23px;padding:11px 30px 9px;border-radius:8px;transition:filter .15s,transform .12s}
 .roll:hover{filter:brightness(1.12)}
 .roll:active{transform:translateY(1px)}
 .roll:disabled{opacity:.45;cursor:not-allowed}
 
 .slots{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}
 .card{position:relative;overflow:hidden;background:var(--ink-2);border:1px solid var(--line);border-radius:12px;padding:20px 18px 18px;min-height:280px;display:flex;flex-direction:column}
-.card.empty{border-style:dashed;align-items:center;justify-content:center;color:#6B5C93;min-height:200px}
+.card.empty{border-style:dashed;align-items:center;justify-content:center;color:#8fa0a8;min-height:200px}
 .card.empty span{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase}
 .tag{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;align-self:flex-start;padding:3px 9px;border-radius:4px;margin-bottom:14px}
 .tag.s{background:rgba(72,217,196,.14);color:var(--safe)}
 .tag.x{background:rgba(255,91,143,.15);color:var(--spicy)}
 .tag.c{background:rgba(255,194,75,.14);color:var(--chaos)}
-.name{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(30px,4.4vw,44px);line-height:.92;letter-spacing:-.01em;margin:0 0 10px;word-break:break-word}
+.name{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(22px,2.8vw,30px);line-height:.92;letter-spacing:-.01em;margin:0 0 10px;word-break:break-word}
 .note{color:var(--muted);font-size:13.5px;margin:0 0 16px;flex:1}
 .item{border:1px solid var(--line);border-left:3px solid var(--chaos);border-radius:7px;padding:10px 12px;margin-bottom:12px;background:rgba(0,0,0,.18)}
 .item .ih{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
@@ -77,7 +77,7 @@ h1 em{font-style:normal;color:var(--spicy)}
 .reroll{border:0;background:transparent;color:var(--muted);cursor:pointer;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;padding:2px 0;text-decoration:underline;text-underline-offset:3px}
 .reroll:hover{color:var(--chaos)}
 .assign{border:1px solid var(--line);background:transparent;color:var(--text);cursor:pointer;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:9px 0;border-radius:7px;width:100%;transition:background .15s,border-color .15s}
-.assign:hover{background:var(--surface);border-color:#5B4791}
+.assign:hover{background:var(--surface);border-color:#d9ae52}
 .card.spinning .name,.card.spinning .iname{color:#7E6BB8}
 .card.spinning .assign,.card.spinning .reroll{opacity:.3;pointer-events:none}
 .card.taken{border-color:var(--safe)}
@@ -107,7 +107,7 @@ h1 em{font-style:normal;color:var(--spicy)}
 .log .lt.s{color:var(--safe)}.log .lt.x{color:var(--spicy)}.log .lt.c{color:var(--chaos)}
 .empty-log{color:var(--muted);font-size:13.5px;margin:0 0 12px}
 .clear{border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:8px 16px;border-radius:7px}
-.clear:hover{color:var(--text);border-color:#5B4791}
+.clear:hover{color:var(--text);border-color:#d9ae52}
 
 .rule-list{list-style:none;margin:0 0 34px;padding:0;max-width:64ch;display:flex;flex-direction:column;gap:10px}
 .rule-list li{background:var(--ink-2);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
@@ -158,11 +158,14 @@ h1 em{font-style:normal;color:var(--spicy)}
   .roll{margin-left:0;width:100%}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* Phones: bigger taps, readable labels, and no zoom when typing */
+@media(max-width:700px){input[type=text]{font-size:16px!important;min-height:44px}button{min-height:44px;min-width:44px;font-size:max(13px,1em)}.eyebrow,.label,.chip,.toggle,.role .rc,.tag,.shuffle-hint,.gh,.hint{font-size:13px!important;letter-spacing:.04em!important}.toggle input{width:22px;height:22px}.toggle{min-height:44px}}
 </style>
 </head>
 <body>
 <div class="wrap">
 
+  <p style="margin:0 0 18px"><a href="../projects/lol-draft-tool.html" style="color:var(--chaos);display:inline-block;padding:10px 0">About this tool</a></p>
   <p class="eyebrow">Custom lobby · you draft for them</p>
   <h1>Roll for<br>the <em>enemy</em></h1>
   <p class="lede">Pick a role, roll three champions, ban one if you want, then hand one of the remaining two to the player you're drafting for. Safe and spicy picks all work in that lane. Chaos picks do not — that's the whole point of them — and everyone gets a mandatory first legendary item on top. A mixed roll can serve up to two spicy/chaos cards out of three now, but there's always at least one safe pick left so there's a way out.</p>

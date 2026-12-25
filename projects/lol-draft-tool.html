@@ -1,86 +1,33 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="format-detection" content="telephone=no,date=no,address=no,email=no"><title>Roll for the Enemy — LEYMO_</title>
-<link rel="stylesheet" href="../style.css">
-</head>
-<body>
-
-<div class="wrap">
-  <header class="site-header">
-    <a class="back-link" href="../hobbies/index.html">&larr; all projects</a>
-  </header>
-
-  <section class="hero">
-    <span class="eyebrow">tool::draft_roulette — league of legends</span>
-    <h1>Roll for <span class="accent" style="color:var(--teal)">the Enemy</span></h1>
-    <p class="lede">A draft randomizer for private lobbies: you don't pick for yourself, you roll a champion and hand it to whoever you're drafting for — with tiered pools, forced item builds, and rules for running a full 5v5 with it.</p>
-    <div class="btn-row">
-      <a class="btn teal" href="../tools/roll-for-the-enemy.html">Launch the tool &rarr;</a>
-      <span class="pill"><span class="pulse" style="background:var(--teal)"></span>rebuilt twice, still tinkering</span>
-    </div>
-  </section>
-
-  <section class="section">
-    <h2>// the idea</h2>
-    <p>
-      Normal draft in a private lobby gets stale fast — everyone reaches for the same handful of
-      champions. This flips it: you roll for your <i>opponent</i> in the same role, not for yourself.
-      Pick a role, roll three champions, hand one over. Safe and spicy rolls all work fine in that
-      lane. Chaos rolls don't — that's the entire point of them — and every roll comes with a
-      mandatory first legendary item on top, so the challenge isn't just "what do I play," it's
-      "how do I make this work."
-    </p>
-  </section>
-
-  <section class="section">
-    <h2>// how it works</h2>
-    <ul class="feature-list">
-      <li><span class="dot"></span><div>
-        <b>Three tiers per role</b>
-        <span><b style="color:var(--text)">Safe</b> — solid, straightforward in that lane. <b style="color:var(--text)">Spicy</b> — off-meta but playable. <b style="color:var(--text)">Chaos</b> — deliberately bad in that specific lane, on purpose.</span>
-      </div></li>
-      <li><span class="dot"></span><div>
-        <b>Five pool filters</b>
-        <span>Standard mixes safe and spicy with the occasional chaos pick slipped in. Or lock the roll to purely Safe, Spicy, Chaos, or full Mayhem across all three.</span>
-      </div></li>
-      <li><span class="dot"></span><div>
-        <b>Mandatory first-item roll</b>
-        <span>Every champion comes with a required first legendary alongside it — toggleable if you just want the champion pressure without the build constraint.</span>
-      </div></li>
-      <li><span class="dot"></span><div>
-        <b>No-repeats tracking</b>
-        <span>Once a champion's been handed off, it's out of the pool for that role until you clear the list — keeps a full draft from repeating picks.</span>
-      </div></li>
-      <li><span class="dot"></span><div>
-        <b>A running draft log</b>
-        <span>Every assigned pick gets logged with its role, tier, and item — so you can read the whole draft back at the end of the session.</span>
-      </div></li>
-      <li><span class="dot"></span><div>
-        <b>Rules for a full 5v5</b>
-        <span>The tool itself only rolls one lane at a time — the page explains how both teams use it together, alternating who rolls first as you move down the role order, so a full team draft stays fair.</span>
-      </div></li>
-    </ul>
-  </section>
-
-  <section class="section">
-    <h2>// status</h2>
-    <p>
-      Rebuilt twice as the tiering and roll rules got refined — the current version adds
-      <b>Locke</b> as a safe-tier pick across every role, alongside the standard champion pool.
-      Single HTML file, no build step, same philosophy as the rest of what's on this site.
-    </p>
-  </section>
-
-  <footer class="site-footer">
-    <span class="fine">draft_roulette // status: active</span>
-    <div class="footer-links">
-      <a href="../hobbies/index.html">&larr; back home</a>
-    </div>
-  </footer>
-</div>
-
-</body>
-</html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="format-detection" content="telephone=no,date=no,address=no,email=no"><title>Roll for the Enemy, by Leymo</title>
+<meta name="description" content="A champion randomizer for private League lobbies. You roll for your opponent.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Barlow:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="project.css"><style>
+@view-transition{navigation:auto}
+body{--bg:#06121d;--ink:#f3ead2;--pan:#0c2233;--line:#c9a24a66;--a:#d9ae52;--ona:#1d1300;--r:4px;--h:Cinzel;--b:Barlow;font-size:18px;font-weight:500;background:radial-gradient(ellipse at 70% 0,#12405a,#06121d 620px)}
+h1{font-weight:900;font-size:clamp(40px,6.6vw,76px)}.feat div{border:1px solid #c9a24a88;border-top:4px solid #d9ae52}.gold{background:#d9ae52;color:#1d1300}.gold .steps li::before{background:#06121d;color:#d9ae52}.btn{font-family:Cinzel}
+.mach{position:relative;max-width:460px;margin:auto;padding:18px 18px 22px;background:linear-gradient(#e9c672,#9c7427);border-radius:26px 26px 12px 12px;margin-inline-end:max(44px,calc((100% - 460px)/2));box-shadow:0 20px 40px #0008}.mach h2{text-align:center;color:#1d1300;font-size:24px;padding-bottom:12px}
+.reels{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:#06121d;padding:10px;border-radius:10px}.reel{height:190px;overflow:hidden;background:#0c2233;border-radius:6px;position:relative}.reel>div>div{height:190px;display:grid;align-content:center;justify-items:center;gap:8px;text-align:center;padding:6px 2px}.reel b{font:700 clamp(13px,3.7vw,17px)/1.15 Cinzel,serif;overflow-wrap:anywhere}.reel svg{width:62px}.reel em{font-style:normal;font-weight:700;font-size:14px;color:var(--c)}
+.pull{position:absolute;right:-42px;top:64px;width:44px;height:170px;border:0;background:none;padding:0}.pull i{position:absolute;left:0;bottom:22px;width:24px;height:36px;background:#7a5a1c;border-radius:0 8px 8px 0}.pull span{position:absolute;left:16px;bottom:38px;width:9px;height:118px;background:#dfe7ec;border-radius:5px;transform-origin:50% 100%;transition:transform .28s}.pull span::before{content:"";position:absolute;left:-11px;top:-18px;width:31px;height:31px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff9aa8,#d8263f 55%)}.pull.go span{transform:scaleY(-.7)}
+.item{margin-top:12px;background:#06121d;border-radius:8px;padding:10px 14px;text-align:center;min-height:54px}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin-top:26px}.tiers div{padding:24px;border-radius:4px;background:var(--c);color:#06121d}.tiers h3{font-size:30px;margin-bottom:6px}
+</style></head><body>
+<nav class="nav w"><a href="../hobbies/index.html">Back to the shelf</a></nav>
+<main><section class="hero w"><div><h1>Roll for the Enemy</h1><p class="lead">You don't pick your champion. You roll three, then hand one to the person you're about to fight.</p><div class="btns"><a class="btn" href="../tools/roll-for-the-enemy.html">Open the tool</a></div></div>
+<div><div class="mach"><h2>Their mid laner gets</h2><div class="reels" id="reels"></div><div class="item" id="item" aria-live="polite"></div><button class="pull" id="pull" aria-label="Pull the lever"><i></i><span></span></button></div><p class="hint">Pull the lever</p></div></section>
+<section class="gold band"><div class="w about"><h2>What it is</h2><div><p>Draft in a private lobby gets old fast, because everyone takes the same few champions. So I flipped it: your opponent decides what you play, and you decide for them.</p><p>Pick a role and roll. Ban one of the three if you like, then give away one of the others. Every pick also comes with a first item they have to build.</p></div></div></section>
+<section class="band"><div class="w"><h2>How mean are you?</h2><div class="tiers"><div style="--c:#2ed3c2"><h3>Safe</h3><p>Works fine in that lane. The kind choice.</p></div><div style="--c:#ff7f91"><h3>Spicy</h3><p>Not what anyone expects, but playable.</p></div><div style="--c:#f2b73c"><h3>Chaos</h3><p>Bad in that lane on purpose. That's the whole point.</p></div></div></div></section>
+<section class="band" style="padding-top:0"><div class="w"><h2>What it does</h2><dl class="feat"><div><dt>Shuffles the lobby</dt><dd>Type up to ten names and it makes two teams, with roles and silly team names.</dd></div><div><dt>Five pools</dt><dd>Standard mixes things up. Or lock it to Safe, Spicy, Chaos or full Mayhem.</dd></div><div><dt>Forced items</dt><dd>Everyone gets a first item to build. Turn it off if your friends are too nice.</dd></div><div><dt>No repeats</dt><dd>A champion that was handed out is gone for the rest of the draft.</dd></div><div><dt>Draft list</dt><dd>Every pick is saved with its role, tier and item, so you can read it all out at the end.</dd></div><div><dt>Fair 5v5</dt><dd>The page explains who rolls first in each role, so neither team gets the last word.</dd></div></dl></div></section>
+<section class="band" style="padding-top:0"><div class="w"><h2>Pictures</h2></div><div class="shots" style=--ar:1.4><figure><button aria-label="Enlarge picture"><img loading="lazy" src="../assets/roll/roll.webp" alt="Three rolled champions with items"></button><figcaption>A roll of three, each with a tier and an item</figcaption></figure><figure><button aria-label="Enlarge picture"><img loading="lazy" src="../assets/roll/teams.webp" alt="Shuffled teams"></button><figcaption>Shuffled teams with roles</figcaption></figure><figure><button aria-label="Enlarge picture"><img loading="lazy" src="../assets/roll/log.webp" alt="List of assigned champions"></button><figcaption>The draft so far</figcaption></figure></div></section>
+<section class="gold band"><div class="w"><h2>Play a round</h2><ol class="steps"><li><p>Shuffle the lobby and pick a role.</p></li><li><p>Roll three champions and ban one.</p></li><li><p>Give one of the other two to your opponent, then let them do the same to you.</p></li></ol></div></section></main><footer class="end"><div class="w"><p class="small">A free fan project, not affiliated with or endorsed by Riot Games. The machine on this page is a toy version. The full champion list is in the tool.</p><a id="next" href="../hobbies/index.html">Next cartridge:</a></div></footer>
+<script src="project.js"></script><script>{
+const C=[['Ahri','s'],['Syndra','s'],['Orianna','s'],['Viktor','s'],['Garen','x'],['Teemo','x'],['Shaco','x'],['Yuumi','c'],['Soraka','c'],['Rammus','c']],T={s:['Safe','#2ed3c2'],x:['Spicy','#ff7f91'],c:['Chaos','#f2b73c']};
+const G={s:'<path d="M20 4l14 6v10q0 11-14 16Q6 31 6 20V10z"/>',x:'<path d="M20 3q3 9 9 13t3 13q-3 8-12 8T8 29q-2-7 4-11 0 4 3 5 0-12 5-20z"/>',c:'<path d="M20 3l4 11 12-3-8 9 8 9-12-3-4 11-4-11-12 3 8-9-8-9 12 3z"/>'};
+const IT=['Heartsteel','Trinity Force','Warmog\'s Armor','Infinity Edge','Thornmail','Luden\'s Companion'];
+const cell=c=>`<div style="--c:${T[c[1]][1]}"><svg viewBox="0 0 40 40" fill="${T[c[1]][1]}" aria-hidden="true">${G[c[1]]}</svg><b>${c[0]}</b><em>${T[c[1]][0]}</em></div>`,rnd=a=>a[Math.floor(Math.random()*a.length)];
+let now=[C[0],C[6],C[8]],busy=false;const R=$('#reels');R.innerHTML='<div class="reel"><div></div></div>'.repeat(3);const W=$$('.reel>div');W.forEach((w,i)=>w.innerHTML=cell(now[i]));const item=()=>$('#item').textContent='First item: '+rnd(IT);item();
+const pull=()=>{if(busy)return;busy=true;$('#pull').classList.add('go');setTimeout(()=>$('#pull').classList.remove('go'),320);$('#item').textContent='Rolling';const a=C.map(c=>[Math.random(),c]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]),nx=[rnd(C.filter(c=>c[1]==='s'))];for(const c of a)if(nx.length<3&&!nx.includes(c))nx.push(c);nx.sort(()=>Math.random()-.5);
+let left=3;W.forEach((w,i)=>{const s=[nx[i],...Array.from({length:9+i*4},()=>rnd(C)),now[i]];w.innerHTML=s.map(cell).join('');const end=()=>{w.innerHTML=cell(nx[i]);anim(w.parentNode,[{transform:'translateY(5px)'},{transform:'none'}],{duration:200});if(!--left){now=nx;busy=false;item();anim($('#item'),[{transform:'scale(1.08)'},{transform:'none'}])}};const m=anim(w,[{transform:`translateY(-${(s.length-1)*190}px)`},{transform:'translateY(0)'}],{duration:900+i*420,easing:'cubic-bezier(.2,.6,.2,1)'});m?m.onfinish=end:end()})};
+$('#pull').onclick=pull;setTimeout(pull,700);
+}</script></body></html>

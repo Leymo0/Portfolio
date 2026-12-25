@@ -1,96 +1,22 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="format-detection" content="telephone=no,date=no,address=no,email=no"><title>PokeRPGLink — LEYMO_</title>
-<link rel="stylesheet" href="../style.css">
-<style>
-  .btn.rose{background:#e0566b;color:#2a0b12}@media(hover:hover){
-@media(hover:hover){  .btn.rose:hover{transform:translateY(-2px);box-shadow:0 10px 24px -8px rgba(224,86,107,.45)}}}
-  .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:18px}
-  .shots figure{margin:0;background:var(--bg-elev);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
-  .shots figcaption{padding:10px 14px;color:var(--text-dim);font-size:13px}
-</style>
-</head>
-<body>
-
-<div class="wrap">
-  <header class="site-header">
-    <a class="back-link" href="../hobbies/index.html">&larr; all projects</a>
-  </header>
-
-  <section class="hero">
-    <span class="eyebrow">tool::dual_screen — android + ruby · ayn thor</span>
-    <h1>Poke<span class="accent" style="color:#e0566b">RPG</span>Link</h1>
-    <p class="lede">A touch panel for the AYN Thor's bottom screen that plugs into Pokémon fangames running on the top one: battle menus, your party, the bag, the map and the Pokédex, all one tap away — without ever stealing the controller from the game.</p>
-    <div class="btn-row">
-      <a class="btn rose" href="https://github.com/Leymo0/PokeRPGLink" target="_blank" rel="noopener">Source on GitHub &rarr;</a>
-      <a class="btn ghost" href="https://github.com/Leymo0/PokeRPGLink/releases" target="_blank" rel="noopener">Download the APK</a>
-      <span class="pill"><span class="pulse" style="background:#e0566b"></span>active</span>
-    </div>
-  </section>
-
-  <section class="section">
-    <h2>// the idea</h2>
-    <p>
-      The Thor has two screens, and RPG Maker fangames only use one. PokeRPGLink turns the second
-      one into the DS-style touch screen these games never had. A small mod inside the game reports
-      what's happening; the Android app draws it on the bottom screen and sends your taps back as
-      commands. The panel's window can't take focus, so the top screen keeps the controller the
-      whole time.
-    </p>
-  </section>
-
-  <section class="shots">
-    <figure><img src="../assets/pokerpglink/battle.png" alt="Battle screen with type-coloured move buttons, both Pokémon's HP and status, weather and field chips" loading="lazy"><figcaption>In battle — moves with type, effectiveness and PP; the field, weather and every active effect</figcaption></figure>
-    <figure><img src="../assets/pokerpglink/waiting.png" alt="Waiting screen with a big Play button" loading="lazy"><figcaption>Before the game starts — one tap opens the emulator on the top screen</figcaption></figure>
-  </section>
-
-  <section class="section">
-    <h2>// what it does</h2>
-    <ul class="feature-list">
-      <li><span class="dot"></span><div>
-        <b>Battles on the bottom screen</b>
-        <span>Fight, Bag, Pokémon and Run as big buttons; moves with type, power, PP and effectiveness against each foe; target picking in double battles; a quick-throw button for the last Poké Ball you used.</span>
-      </div></li>
-      <li><span class="dot"></span><div>
-        <b>Out of battle</b>
-        <span>The wild Pokémon in the current area (shadows until caught, day/night icons), party summaries with move reordering and held items, a usable bag, saving, the town map with fly, and a full Pokédex.</span>
-      </div></li>
-      <li><span class="dot"></span><div>
-        <b>Several games, one panel</b>
-        <span>Pokémon Rejuvenation, Reborn, Desolation, Infinite Fusion and Pokémon Tectonic — each with its own mechanics shown properly: Rejuvenation's field effects, Shadow Pokémon and boss shields, Tectonic's Avatars and statuses.</span>
-      </div></li>
-      <li><span class="dot"></span><div>
-        <b>Sets itself up</b>
-        <span>The app finds the games on the device, installs the mod into the right place (even into Tectonic's compiled plugin file) and keeps it updated.</span>
-      </div></li>
-      <li><span class="dot"></span><div>
-        <b>Skins and plugins</b>
-        <span>Ten built-in skins, from a bouncy BDSP-style look to a 16-bit console theme, remembered per game. Anyone can make their own with CSS and JavaScript, including animations and sounds that react to battle events.</span>
-      </div></li>
-    </ul>
-  </section>
-
-  <section class="section">
-    <h2>// how it's built</h2>
-    <p>
-      A Ruby mod hooks the game's battle and map scenes and writes the game state to a small JSON
-      file several times a second. The Android app (Java) shows a WebView UI in a non-focusable overlay
-      on the second display and writes one file per tap, which the mod turns into the game's own
-      menu inputs. Adapters cover the different engine families, and every hook fails on its own,
-      so a game update turns off one feature instead of breaking the game.
-    </p>
-  </section>
-
-  <footer class="site-footer">
-    <span class="fine">dual_screen // status: active</span>
-    <div class="footer-links">
-      <a href="../hobbies/index.html">&larr; back home</a>
-    </div>
-  </footer>
-</div>
-
-</body>
-</html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="format-detection" content="telephone=no,date=no,address=no,email=no"><title>PokeRPGLink, by Leymo</title>
+<meta name="description" content="A touch panel for Pokémon fangames on the bottom screen of the AYN Thor.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="project.css"><style>
+@view-transition{navigation:auto}
+body{--bg:#2f6fd8;--ink:#fff;--pan:#fff;--panink:#1c2a48;--line:#fff5;--a:#ff4d5e;--ona:#fff;--r:24px;--h:Saira;--b:Saira;background:repeating-linear-gradient(135deg,#2f6fd8 0 34px,#3a7be3 34px 68px)}
+h1,h2{font-weight:800}.nav{font-weight:600}.feat div{border-top:7px solid #ff4d5e;box-shadow:0 5px 0 #1c4fa6}.feat div:nth-child(4n+2){border-color:#ffb42a}.feat div:nth-child(4n+3){border-color:#2fc07c}.feat div:nth-child(4n){border-color:#7a5cff}.feat dt{font-weight:800}
+.btn{box-shadow:0 5px 0 #0003}.btn.alt{background:#fff;color:#1c2a48;box-shadow:0 5px 0 #0003}.white{background:#fff;color:#1c2a48}.white .steps li::before{background:#2f6fd8}
+.foe{animation:bob 1.6s ease-in-out infinite}.me{animation:bob 1.6s .8s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-5px)}}
+</style></head><body>
+<nav class="nav w"><a href="../hobbies/index.html">Back to the shelf</a><a href="https://github.com/Leymo0/PokeRPGLink" target="_blank" rel="noopener">GitHub</a></nav>
+<main><section class="hero w"><div><h1>PokeRPGLink</h1><p class="lead">Your fangame plays on the top screen. The bottom screen becomes the touch menu it never had: battles, party, bag, map and Pokédex.</p><div class="btns"><a class="btn" href="https://github.com/Leymo0/PokeRPGLink/releases" target="_blank" rel="noopener">Download the APK</a><a class="btn alt" href="https://github.com/Leymo0/PokeRPGLink" target="_blank" rel="noopener">Source on GitHub</a></div></div>
+<div><div class="thor"><div class="top"><div class="scr"><svg viewBox="0 0 320 180" aria-hidden="true"><path fill="#9bdcf2" d="M0 0h320v180H0z"/><path fill="#78c48a" d="M0 84q80-40 160-12t160-14v122H0z"/><path fill="#5fae6e" d="M0 118q160-26 320 0v62H0z"/><ellipse cx="236" cy="96" rx="58" ry="13" fill="#d9e8a0"/><ellipse cx="82" cy="164" rx="76" ry="17" fill="#d9e8a0"/><g class="foe"><path d="M206 90q-4-44 30-46 34 2 30 46-30 10-60 0z" fill="#7b5bb0"/><path d="M214 52l-8-16 18 8zM258 52l8-16-18 8z" fill="#7b5bb0"/><circle cx="226" cy="66" r="4" fill="#fff"/><circle cx="246" cy="66" r="4" fill="#fff"/><path d="M228 78q8 6 16 0" stroke="#fff" stroke-width="3" fill="none"/></g><g class="me"><path d="M40 162q-4-62 42-64 46 2 42 64-42 12-84 0z" fill="#f5c93a"/><path d="M52 108L42 76l26 22zM112 108l10-32-26 22z" fill="#f5c93a"/><path d="M60 134h44M64 146h36" stroke="#b98612" stroke-width="5" stroke-linecap="round"/></g><rect x="12" y="14" width="118" height="26" rx="13" fill="#fff"/><rect x="24" y="24" width="94" height="7" rx="3" fill="#dfe6f2"/><rect x="24" y="24" width="47" height="7" rx="3" fill="#ffb42a"/></svg></div></div><div class="hinge"></div><div class="bot"><div class="scr"></div></div></div><div class="pick" id="pick"></div><p class="hint">Tap a button to change the bottom screen</p></div></section>
+<section class="white band"><div class="w about"><h2>What it is</h2><div><p>The AYN Thor is a handheld with two screens, but fangames made in RPG Maker only use one. PokeRPGLink puts the second one to work.</p><p>A small mod inside the game says what's happening, and an Android app draws it as a touch panel. Your taps go back to the game as real menu inputs. The panel can never steal the controller, so you keep playing on the top screen the whole time.</p></div></div></section>
+<section class="band"><div class="w"><h2>What it does</h2><dl class="feat"><div><dt>Battles by touch</dt><dd>Big Fight, Bag, Pokémon and Run buttons. Every move shows its type, power, PP and how well it hits.</dd></div><div><dt>Double battles</dt><dd>Compact cards for all four Pokémon. Tap a move, then tap its target.</dd></div><div><dt>Know the area</dt><dd>Wild Pokémon around you stay as shadows until you see them, with day and night icons.</dd></div><div><dt>Party and bag</dt><dd>Summaries, move order, held items, usable items, the town map with fly, and saving.</dd></div><div><dt>Five games</dt><dd>Rejuvenation, Reborn, Desolation, Infinite Fusion and Tectonic, each with its own special rules shown.</dd></div><div><dt>Skins</dt><dd>Ten built in, from a 16-bit console to matcha green. Make your own with CSS and JavaScript.</dd></div></dl></div></section>
+<section class="band" style="padding-top:0"><div class="w"><h2>Pictures</h2></div><div class="shots"><figure><button aria-label="Enlarge picture"><img loading="lazy" src="../assets/pokerpglink/shadow.webp" alt="Shadow Pokémon battle panel"></button><figcaption>Shadow Pokémon and bosses, with the heart gauge and shields</figcaption></figure><figure><button aria-label="Enlarge picture"><img loading="lazy" src="../assets/pokerpglink/tectonic.webp" alt="Tectonic battle panel"></button><figcaption>Tectonic Avatars, with extra health bars and two moves a turn</figcaption></figure><figure><button aria-label="Enlarge picture"><img loading="lazy" src="../assets/pokerpglink/field.webp" alt="Field effect details"></button><figcaption>Tap the field to see what it does to your moves</figcaption></figure><figure><button aria-label="Enlarge picture"><img loading="lazy" src="../assets/pokerpglink/bag.webp" alt="Bag screen"></button><figcaption>The bag, usable straight from the bottom screen</figcaption></figure><figure><button aria-label="Enlarge picture"><img loading="lazy" src="../assets/pokerpglink/summary.webp" alt="Pokémon summary"></button><figcaption>A full summary with stats, ability and held item</figcaption></figure><figure><button aria-label="Enlarge picture"><img loading="lazy" src="../assets/pokerpglink/snes.webp" alt="Retro console skin"></button><figcaption>The retro 16-bit console skin</figcaption></figure><figure><button aria-label="Enlarge picture"><img loading="lazy" src="../assets/pokerpglink/matcha.webp" alt="Matcha skin"></button><figcaption>The matcha skin</figcaption></figure></div></section>
+<section class="white band"><div class="w"><h2>Try it on your Thor</h2><ol class="steps"><li><p>Download the APK from GitHub and install it.</p></li><li><p>Open it. The app finds your games and installs its mod in the right place.</p></li><li><p>Tap Play. The game opens on top and the panel appears below.</p></li></ol></div></section></main><footer class="end"><div class="w"><p class="small">A free fan project. Pokémon belongs to Nintendo, Creatures and Game Freak. The top-screen scene is a drawing, and the panels are real screenshots.</p><a id="next" href="../hobbies/index.html">Next cartridge:</a></div></footer>
+<script src="project.js"></script><script>{
+screens('#pick',[['Battle','../assets/pokerpglink/battle.webp','Battle menu'],['Double','../assets/pokerpglink/double.webp','Double battle menu'],['Area','../assets/pokerpglink/area.webp','Wild Pokémon in this area'],['Party','../assets/pokerpglink/party.webp','Your party']]);
+}</script></body></html>
