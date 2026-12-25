@@ -4,17 +4,17 @@
    Type: JetBrains Mono (display/utility) + Inter (body)
 =========================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Jersey+15&family=JetBrains+Mono:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap');
 
 :root{
-  --bg: #10121a;
-  --bg-elev: #171a24;
-  --bg-elev-2: #1e222e;
-  --border: #2a2e3d;
-  --border-soft: #21242f;
+  --bg: #1b1233;
+  --bg-elev: #271a47;
+  --bg-elev-2: #33235b;
+  --border: #523a86;
+  --border-soft: #3b2a66;
   --text: #eceef4;
-  --text-dim: #8a90a8;
-  --text-faint: #565c72;
+  --text-dim: #c3b6e0;
+  --text-faint: #a08fc9;
   --gold: #d9a441;
   --gold-glow: rgba(217,164,65,.35);
   --teal: #17d6c4;
@@ -63,7 +63,7 @@ img{max-width:100%;display:block}
 .header-nav{display:flex;align-items:center;gap:22px;font-family:var(--mono);font-size:13px}
 .header-nav a{text-decoration:none;color:var(--text-dim);transition:color .15s}
 .header-nav a:hover{color:var(--gold)}
-.back-link{
+.back-link{min-height:44px;
   font-family:var(--mono);font-size:13px;color:var(--text-dim);text-decoration:none;
   display:inline-flex;align-items:center;gap:8px;transition:color .15s;
 }
@@ -76,7 +76,7 @@ img{max-width:100%;display:block}
   letter-spacing:1.5px;text-transform:uppercase;margin-bottom:14px;display:block;
 }
 .hero h1{
-  font-family:var(--mono);font-weight:800;font-size:clamp(32px,5vw,52px);
+  font-family:"Jersey 15",var(--mono);font-weight:400;font-size:clamp(32px,5vw,52px);
   line-height:1.08;margin:0 0 18px;letter-spacing:-.5px;
 }
 .hero h1 .accent{color:var(--gold)}

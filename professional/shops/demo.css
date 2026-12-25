@@ -1,0 +1,49 @@
+/* Shared by every demo page. Each page sets its own colours and fonts. */
+:root{color-scheme:light;--bg:#fff;--ink:#111;--pri:#111;--onpri:#fff;--acc:#e33;--line:#0002;--r:12px;--head:var(--body)}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent}button,a,label,input,select{touch-action:manipulation}input:not([type=checkbox],[type=file]),textarea{-webkit-appearance:none;appearance:none}dialog{max-height:calc(100dvh - 32px);overscroll-behavior:contain}.days,.scroll,.tabs{-webkit-overflow-scrolling:touch;scrollbar-width:none}.days::-webkit-scrollbar{display:none}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--body),system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--head),var(--body),sans-serif;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(34px,6vw,54px)}h2{font-size:clamp(26px,4vw,36px)}h3{font-size:19px}
+a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.band{padding:clamp(32px,5vw,68px) max(5vw,16px)}.wrap{max-width:1160px;margin-inline:auto}
+.top{display:flex;align-items:center;gap:8px 20px;padding:10px max(5vw,16px);position:sticky;top:0;z-index:5;background:var(--topbg,var(--bg));color:var(--topink,var(--ink))}
+.top .logo{font:700 21px/1.2 var(--head),var(--body),sans-serif;margin-inline-end:auto;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}.foot a{padding:10px 0}
+
+.top a:not(.logo){white-space:nowrap}.top nav{display:flex;gap:18px}.top nav a{text-decoration:none;padding:10px 0}@media(hover:hover){.top nav a:hover{text-decoration:underline}}
+#lang{border:1.5px solid currentColor;background:none;border-radius:var(--r);min-height:44px;padding:0 14px;color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:8px 22px;border:0;border-radius:var(--r);background:var(--pri);color:var(--onpri);font-weight:700;text-decoration:none}@media(hover:hover){
+.btn:hover{filter:brightness(1.12)}}.btn.alt{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.btn:disabled{opacity:.45;cursor:default}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:6px 16px;border-radius:var(--r);border:1.5px solid var(--line);background:none}
+.chip[aria-pressed=true]{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
+.chip:disabled{opacity:.4;text-decoration:line-through;cursor:default}
+label{display:block;font-weight:600}
+input:not([type=checkbox]),select,textarea{display:block;width:100%;min-height:48px;margin-top:4px;padding:8px 14px;font-size:16px;font-weight:400;border:1.5px solid var(--line);border-radius:var(--r);background:#fff;color:#161616}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--pri);vertical-align:middle;margin-inline-end:8px}
+.stackf{display:grid;gap:18px}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(20px,4vw,56px)}
+.err{color:#b3140c;font-weight:600;min-height:1.6em}
+.days{display:flex;gap:8px;overflow-x:auto;padding:4px 4px 10px}.days .chip{flex:none;display:grid;line-height:1.3;padding:8px 14px;text-align:center}
+.foot{padding:28px max(5vw,16px);font-size:15px;background:var(--footbg,var(--ink));color:var(--footink,var(--bg))}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:6px 40px;justify-content:space-between}
+dialog{border:0;border-radius:calc(var(--r) + 4px);padding:24px;width:min(460px,calc(100vw - 32px));color:#161616;background:#fff}
+dialog::backdrop{background:#000a}dialog pre{white-space:pre-wrap;font:inherit;background:#e2f7d3;color:#10240a;border-radius:14px;padding:14px 16px;margin:14px 0;overflow-wrap:anywhere}
+dialog .chips .btn{flex:1 1 130px}.wa{background:#0b7a43;color:#fff}
+ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:0}
+ol.steps li{position:relative;padding:0 0 20px;padding-inline-start:38px;opacity:.55}
+ol.steps li::before{content:"";position:absolute;inset-inline-start:4px;top:4px;width:18px;height:18px;border-radius:50%;border:3px solid currentColor;box-sizing:border-box}
+ol.steps li:not(:last-child)::after{content:"";position:absolute;inset-inline-start:11.5px;top:22px;bottom:-4px;width:3px;background:currentColor}
+ol.steps li.done,ol.steps li.now{opacity:1}ol.steps li.done::before{background:currentColor}ol.steps li.now{font-weight:700}ol.steps li.now::before{background:var(--acc);border-color:var(--acc)}
+.btn,.chip{transition:transform .18s,background .25s,color .25s,filter .2s}.btn:active,.chip:active{transform:scale(.94)}
+dialog[open]{animation:pop .38s cubic-bezier(.2,1.5,.4,1)}@keyframes pop{from{opacity:0;transform:translateY(26px) scale(.92)}}dialog::backdrop{animation:fade .3s}@keyframes fade{from{opacity:0}}
+ol.steps li,ol.steps li::before,ol.steps li::after{transition:opacity .4s,background .4s,border-color .4s}ol.steps li.now::before{animation:beat 1.5s 3}@keyframes beat{50%{box-shadow:0 0 0 9px color-mix(in srgb,var(--acc) 25%,transparent)}}
+@media(max-width:680px){
+.top a:not(.logo){white-space:nowrap}.top nav{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+/* Message box: readable title, long messages scroll, buttons always in view */
+dialog h3{font-family:var(--body),sans-serif;font-weight:700}
+dialog pre{max-height:44vh;max-height:44dvh;overflow-y:auto}
+.btn{text-align:center}dialog .chips .btn{flex:1 1 110px}dialog .chips .wa{flex-basis:100%}

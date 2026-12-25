@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="format-detection" content="telephone=no,date=no,address=no,email=no"><title>Small shop invoices</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="demo.css">
+<style>
+:root{--bg:#5a2a82;--ink:#2a1040;--pri:#5a2a82;--acc:#f08a00;--body:"Noto Kufi Arabic";--r:10px;--line:#5a2a8255;--topink:#fff;--footbg:#2a1040;--footink:#fff}
+body{font-size:15.5px}.tabs{display:flex;gap:4px;padding:0 max(5vw,16px);overflow-x:auto}.tabs button{flex:none;min-height:48px;padding:0 18px;border:0;border-radius:12px 12px 0 0;background:#7a48a5;color:#fff;font-weight:600}.tabs button[aria-selected=true]{background:#fff;color:#2a1040}
+main{background:#fff;min-height:70vh}.new{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:32px clamp(20px,5vw,64px);align-items:start}
+.line{display:grid;grid-template-columns:minmax(0,1fr) 72px 96px 44px;gap:8px;align-items:end}.line label{font-size:14px}.line button{height:48px;border:0;background:#efe4f8;border-radius:10px;font-size:20px}
+.paper{background:#efe4f8;padding:28px 18px}.rec{background:#fff;padding:22px 18px 34px;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%}
+.rec div,.inv{display:flex;justify-content:space-between;gap:12px;padding:6px 0}.rec hr{border:0;border-top:2px dashed #2a104055}.rec .t{font-size:22px;font-weight:800}
+.inv{padding:14px 0;border-bottom:1px solid #5a2a8233;align-items:center}.inv span:last-child{font-weight:800;text-align:end}
+#bars{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(6px,2vw,22px);height:300px;align-items:end;margin-top:24px}#bars div{display:grid;align-content:end;height:100%;text-align:center;font-size:14px}#bars i{display:block;background:#b48ad3;border-radius:6px 6px 0 0;margin-block:4px}#bars div:last-child i{background:#f08a00}
+.huge{font-size:clamp(36px,7vw,60px);font-weight:800;line-height:1.2}
+@media(max-width:800px){.new{grid-template-columns:1fr}}@media(max-width:460px){.tabs{gap:3px;padding-inline:12px}.tabs button{flex:1 1 auto;padding:0 8px;font-size:14px}.line{grid-template-columns:1fr 1fr 44px}.line label:first-child{grid-column:1/-1}}
+</style></head><body>
+<header class="top"><span class="logo" data-en="Daftar Invoices">دفتر الفواتير</span><button id="lang"></button></header>
+<div class="tabs" role="tablist" id="tabs"></div>
+<main class="band"><div class="wrap">
+<section id="p0" class="new"><div class="stackf"><h1 style="font-size:30px" data-en="New invoice">فاتورة جديدة</h1><div class="two" style="gap:14px"><label><span data-en="Client (optional)">العميل (اختياري)</span><input id="client" list="cl" value="مخبز الحارة"><datalist id="cl"></datalist></label><label><span data-en="Client mobile (optional)">جوال العميل (اختياري)</span><input id="cphone" inputmode="tel" dir="ltr"></label></div><div class="stackf" id="lines" style="gap:12px"></div><div class="chips"><button class="btn alt" id="more" data-en="Add item">أضف صنفًا</button></div><label><input type="checkbox" id="vat" checked><span data-en="Prices include 15% VAT">الأسعار تشمل ضريبة 15%</span></label></div>
+<div class="paper"><div class="rec" id="rec"></div><p class="err" id="err" role="alert"></p><button class="btn" id="save" style="width:100%;margin-top:6px" data-en="Save and share">احفظ وشارك</button></div></section>
+<section id="p1" hidden><h2 data-en="Invoice history">سجل الفواتير</h2><label style="margin:16px 0"><span data-en="Search by client or number">ابحث بالعميل أو الرقم</span><input id="q"></label><div id="hist"></div></section>
+<section id="p2" hidden><h2 style="margin-bottom:12px" data-en="Clients">العملاء</h2><div id="clients"></div></section>
+<section id="p3" hidden><h2 data-en="Income this month">دخل هذا الشهر</h2><p class="huge" id="inc"></p><p id="chg"></p><div id="bars"></div></section>
+</div></main>
+<footer class="foot"><div class="wrap"><span data-en="Sample app with made-up clients and amounts. It is not connected to ZATCA and does not issue official tax invoices.">تطبيق للعرض بعملاء ومبالغ من وحي الخيال. غير مرتبط بهيئة الزكاة والضريبة والجمارك ولا يصدر فواتير ضريبية رسمية.</span></div></footer>
+<script src="demo.js"></script><script>{
+const N=[['فاتورة جديدة','New invoice'],['السجل','History'],['العملاء','Clients'],['الدخل','Income']];let tab=0,no=1048;
+let L=[{n:'علب كيك مطبوعة',q:50,p:3.5},{n:'ملصقات شعار',q:200,p:.4}];
+const now=new Date(),ago=d=>{const x=new Date();x.setDate(Math.max(1,x.getDate()-d));return x};
+const H=[{no:1047,c:'مقهى الزاوية',s:640,d:ago(1)},{no:1046,c:'مخبز الحارة',s:310,d:ago(3)},{no:1045,c:'ورد وهدايا',s:1250,d:ago(6)},{no:1044,c:'مقهى الزاوية',s:480,d:ago(9)},{no:1043,c:'مشغل ريم',s:2200,d:ago(13)}],past=[3900,4350,4100,5200,4700];
+const sum=()=>{const g=L.reduce((a,x)=>a+(+x.q||0)*(+x.p||0),0),v=$('#vat').checked,net=Math.round((v?g/1.15:g)*100)/100,tot=Math.round((v?g:g*1.15)*100)/100;return{net,tax:Math.round((tot-net)*100)/100,tot}};
+const rec=()=>{const s=sum(),c=$('#client').value.trim();$('#rec').innerHTML=`<h3>${t('فاتورة','Invoice')} ${no}</h3><p>${now.toLocaleDateString(loc(),{day:'numeric',month:'long',year:'numeric'})}</p>${c?`<p>${t('إلى: ','To: ')}${esc(c)}</p>`:''}<hr>${L.map(x=>`<div><span>${esc(x.n||t('صنف','Item'))} × ${+x.q||0}</span><span>${sar((+x.q||0)*(+x.p||0))}</span></div>`).join('')}<hr><div><span>${t('قبل الضريبة','Before VAT')}</span><span>${sar(s.net)}</span></div><div><span>${t('الضريبة 15%','VAT 15%')}</span><span>${sar(s.tax)}</span></div><div class="t"><span>${t('المجموع','Total')}</span><span>${sar(s.tot)}</span></div>`};
+const lines=()=>{$('#lines').innerHTML=L.map((x,i)=>`<div class="line"><label>${t('الصنف','Item')}<input data-i="${i}" data-k="n" value="${esc(x.n)}"></label><label>${t('الكمية','Qty')}<input data-i="${i}" data-k="q" inputmode="decimal" value="${esc(x.q)}"></label><label>${t('السعر','Price')}<input data-i="${i}" data-k="p" inputmode="decimal" value="${esc(x.p)}"></label><button data-del="${i}" aria-label="${t('احذف الصنف','Remove item')}">×</button></div>`).join('')};
+const hist=()=>{const q=$('#q').value.trim(),r=H.filter(h=>(h.c+h.no).includes(q));$('#hist').innerHTML=r.map(h=>`<div class="inv"><span><b>${esc(h.c)}</b><br>${h.no}${t('، ',', ')}${dayDate(h.d)}</span><span>${sar(h.s)}</span></div>`).join('')||`<p>${t('لا توجد فاتورة بهذا الاسم أو الرقم.','No invoice with that name or number.')}</p>`};
+const rest=()=>{hist();const by={};H.forEach(h=>{const b=by[h.c]??={n:0,s:0};b.n++;b.s+=h.s});$('#cl').innerHTML=Object.keys(by).map(c=>`<option value="${esc(c)}">`).join('');
+$('#clients').innerHTML=Object.entries(by).map(([c,b])=>`<div class="inv"><span><b>${esc(c)}</b><br>${t('عدد الفواتير: ','Invoices: ')}${b.n}${t('، ',', ')}${sar(b.s)}</span><button class="btn alt" data-c="${esc(c)}">${t('فاتورة جديدة','New invoice')}</button></div>`).join('');
+const m=H.reduce((a,h)=>a+h.s,0),pr=past[4],c=Math.round((m-pr)/pr*100);$('#inc').textContent=sar(m);$('#chg').textContent=t(`${c<0?'أقل':'أعلى'} من الشهر الماضي بنسبة ${Math.abs(c)}%`,`${Math.abs(c)}% ${c<0?'below':'above'} last month`);
+const all=[...past,m],mx=Math.max(...all);$('#bars').innerHTML=all.map((v,i)=>{const d=new Date(now.getFullYear(),now.getMonth()-5+i,1);return `<div><span>${Math.round(v).toLocaleString('en-US')}</span><i style="height:${v/mx*220}px"></i><b>${d.toLocaleDateString(loc(),{month:'short'})}</b></div>`}).join('')};
+const tabs=()=>{$('#tabs').innerHTML=N.map((n,i)=>`<button role="tab" data-i="${i}" aria-selected="${i===tab}">${t(n[0],n[1])}</button>`).join('');N.forEach((_,i)=>$('#p'+i).hidden=i!==tab);$('#p0').style.display=tab?'none':''};
+ready(()=>{tabs();lines();rec();rest()});
+$('#tabs').onclick=e=>{const b=e.target.closest('button');if(b){tab=+b.dataset.i;tabs();if(tab===3){$$('#bars i').forEach((e,i)=>anim(e,[{height:0},{height:e.style.height}],{duration:650,delay:i*70,fill:'backwards'}));const e=$('#inc'),v=H.reduce((a,h)=>a+h.s,0);e.now=0;count(e,v,sar)}else $$('#p'+tab+' .inv').forEach((e,i)=>anim(e,[{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{delay:i*50,fill:'backwards'}))}};
+$('#lines').oninput=e=>{const d=e.target.dataset;L[d.i][d.k]=d.k==='n'?e.target.value:e.target.value.replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace('٫','.');rec()};
+$('#lines').onclick=e=>{const b=e.target.closest('[data-del]');if(b){L.splice(+b.dataset.del,1);if(!L.length)L.push({n:'',q:1,p:0});lines();rec()}};
+$('#more').onclick=()=>{L.push({n:'',q:1,p:0});lines();rec();anim($('.line:last-child'),[{opacity:0,transform:'translateY(-18px)'},{opacity:1,transform:'none'}]);$('.line:last-child input').focus()};$('#vat').onchange=rec;$('#client').oninput=rec;$('#q').oninput=hist;
+$('#clients').onclick=e=>{const b=e.target.closest('button');if(b){$('#client').value=b.dataset.c;tab=0;tabs();rec()}};
+$('#save').onclick=()=>{const s=sum(),c=$('#client').value.trim()||t('عميل نقدي','Cash client');$('#err').textContent=s.tot?'':t('أضف صنفًا بسعر وكمية','Add an item with a price and quantity');if(!s.tot)return;const txt=t(`فاتورة ${no}\nإلى: ${c}\n`,`Invoice ${no}\nTo: ${c}\n`)+L.map(x=>`${x.n||t('صنف','Item')} × ${x.q}: ${sar(x.q*x.p)}`).join('\n')+t('\nالضريبة 15%: ','\nVAT 15%: ')+sar(s.tax)+t('\nالمجموع: ','\nTotal: ')+sar(s.tot);H.unshift({no,c,s:s.tot,d:new Date()});no++;L=[{n:'',q:1,p:0}];$('#client').value='';$('#cphone').value='';lines();rec();rest();anim($('#rec'),[{transform:'translateY(-60px)',clipPath:'inset(0 0 100% 0)'},{transform:'none',clipPath:'inset(0 0 0 0)'}],{duration:800,easing:'ease-out'});message(t('تم حفظ الفاتورة','Invoice saved'),txt)};
+}</script></body></html>

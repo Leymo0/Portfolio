@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="format-detection" content="telephone=no,date=no,address=no,email=no"><title>Spreadsheet cleaner</title>
+<meta name="description" content="Paste or open a CSV file and fix duplicates, dates, phone numbers, prices and VAT, with a record of every change. Runs in your browser.">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shops/demo.css">
+<style>
+@view-transition{navigation:auto}
+:root{--bg:#fff;--ink:#10231c;--pri:#0c5a3c;--acc:#d98200;--body:"IBM Plex Sans Arabic";--r:6px;--line:#10231c44;--topbg:#0c5a3c;--topink:#fff;--footink:#fff}
+.head{background:#0c5a3c;color:#fff;padding-block:14px 34px}.head p{margin-top:8px;max-width:60ch}
+.tot{display:flex;flex-wrap:wrap;gap:10px 44px;margin-top:22px}.tot b{font-size:38px;line-height:1.1;display:block}
+.bar{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;margin-bottom:18px}.bar label{display:flex;align-items:center;font-weight:500;min-height:44px}
+.grid{overflow:auto;max-height:480px;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px}th,td{border:1px solid #10231c22;padding:8px 12px;text-align:start;white-space:nowrap}th{background:#e5efe9;position:sticky;top:0}
+td.fix{background:#fff0b3}td.fix s{color:#8a4b00;margin-inline-end:8px}td.miss{background:#ffd9d2}tr.dup td{color:#8a8f8c;text-decoration:line-through;background:#f1f1f1}
+#log{margin:14px 0 0;padding:0;list-style:none;max-height:340px;overflow:auto}#log li{padding:9px 0;border-bottom:1px solid #10231c22}
+textarea{direction:ltr}
+</style></head><body>
+<header class="top"><a class="logo" href="../index.html" data-en="Spreadsheet cleaner">منظف الجداول</a><a href="../index.html" data-en="All work" style="padding:10px 0">كل الأعمال</a><button id="lang"></button></header>
+<main><section class="band head"><div class="wrap"><h1 style="font-size:clamp(28px,4.4vw,44px)" id="say" aria-live="polite"></h1><p data-en="The file stays on your device. Nothing is uploaded.">الملف يبقى في جهازك ولا يُرفع لأي مكان.</p><div class="tot" id="tot"></div></div></section>
+<section class="band" style="padding-top:28px"><div class="wrap"><div class="bar" id="rules"></div><div class="grid"><table id="tab"></table></div>
+<div class="chips" style="margin-top:18px"><button class="btn" id="save" data-en="Download clean file">نزّل الملف النظيف</button><button class="btn alt" id="savelog" data-en="Download change record">نزّل سجل التغييرات</button><button class="btn alt" id="reset" data-en="Load sample">حمّل المثال</button></div>
+<div class="two" style="margin-top:44px"><div><h2 style="font-size:26px" data-en="Change record">سجل التغييرات</h2><ul id="log"></ul></div><div class="stackf" style="align-content:start"><h2 style="font-size:26px" data-en="Use your own file">استخدم ملفك</h2><label><span data-en="Open a CSV file">افتح ملف CSV</span><input type="file" id="file" accept=".csv,text/csv,text/plain"></label><label><span data-en="Or paste rows here, headings first">أو الصق الصفوف هنا، والعناوين أولًا</span><textarea id="raw" rows="9" spellcheck="false"></textarea></label><p data-en="Columns are recognised by their heading: date, phone, price, VAT, total. Dates are read day first.">يتعرف على الأعمدة من عناوينها: التاريخ، الجوال، السعر، الضريبة، المجموع. ويقرأ اليوم قبل الشهر.</p></div></div></div></section></main>
+<footer class="foot"><div class="wrap"><span data-en="Sample data is made up. Check the result before you rely on it.">بيانات المثال من وحي الخيال. راجع النتيجة قبل الاعتماد عليها.</span></div></footer>
+<script src="../shops/demo.js"></script><script>{
+const SAMPLE=`Code,Client,Date,Phone,Price,VAT,Total
+00417,Zawya Cafe,03/12/2026,0551234567,200,30,230
+00418,  Hara Bakery ,12/14/2026,+966 55 987 6543,SAR 340,51,391
+00419,Reem Studio,2026-12-15,559871234,150,,150
+00418,  Hara Bakery ,12/14/2026,+966 55 987 6543,SAR 340,51,391
+00420,Ward Gifts,16-12-2026,0533334444,"1,250",187.5,1437.5
+00421,,17/12/2026,0501112222,80,12,92
+00422,Noor Clinic,18/12/2026,0567778888,٤٠٠,60,406
+00423,Zawya Cafe,19/12/2026,055 123 4567,95,14.25,109.25`;
+const R=[['dup','التكرار','Duplicates'],['space','المسافات الزائدة','Extra spaces'],['date','التواريخ','Dates'],['phone','الجوالات','Phone numbers'],['price','الأرقام والضريبة','Prices and VAT']],on=Object.fromEntries(R.map(r=>[r[0],true]));
+const parse=s=>{s=s.replace(/^\uFEFF/,'');const first=s.split('\n')[0],sep=['\t',';',','].find(c=>first.includes(c))||',',rows=[];let r=[],c='',q=false;for(let i=0;i<s.length;i++){const x=s[i];if(q){if(x==='"'){if(s[i+1]==='"'){c+=x;i++}else q=false}else c+=x}else if(x==='"'&&!c)q=true;else if(x===sep){r.push(c);c=''}else if(x==='\n'||x==='\r'){if(x==='\r'&&s[i+1]==='\n')i++;r.push(c);rows.push(r);r=[];c=''}else c+=x}if(c||r.length){r.push(c);rows.push(r)}return rows.filter(a=>a.some(v=>v.trim()))};
+const digits=v=>v.replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/٫/g,'.').replace(/٬/g,',');
+const num=v=>{const n=digits(v).replace(/sar|sr|ر\.?\s?س\.?|ريال|,|\s/gi,'');return /^-?\d+(\.\d+)?$/.test(n)?+n:null};
+const pad=n=>String(n).padStart(2,'0');
+const date=v=>{const d=digits(v).trim();let m=d.match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})$/),y,mo,da,sw=false;if(m)[,y,mo,da]=m;else{m=d.match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})$/);if(!m)return null;[,da,mo,y]=m;if(+mo>12&&+da<=12){[da,mo]=[mo,da];sw=true}}const x=new Date(+y,mo-1,+da);return x.getMonth()===mo-1&&x.getDate()===+da?{v:`${y}-${pad(mo)}-${pad(da)}`,sw}:null};
+const phone=v=>{const d=digits(v).replace(/\D/g,'').replace(/^00/,'').replace(/^966/,'').replace(/^0/,'');return /^5\d{8}$/.test(d)?'0'+d:null};
+const H={date:/date|تاريخ/i,phone:/phone|mobile|جوال|هاتف/i,price:/price|net|سعر|قبل/i,vat:/vat|tax|ضريبة/i,total:/total|مجموع|إجمالي|اجمالي/i};
+let raw=SAMPLE,out;
+const clean=()=>{const all=parse(raw),head=(all[0]||[]).map(h=>h.trim()),col=k=>head.findIndex(h=>H[k].test(h)),C={date:col('date'),phone:col('phone'),total:col('total'),vat:col('vat')};C.price=head.findIndex((h,i)=>H.price.test(h)&&i!==C.total&&i!==C.vat);const log=[],seen=new Map(),rows=all.slice(1).map((src,ri)=>{const n=ri+2,o=head.map((_,i)=>src[i]??''),v=[...o],why={},key=JSON.stringify(o.map(x=>x.trim()));
+const set=(i,x,ar,en)=>{x=String(x);if(i>=0&&x!==v[i]){log.push({n,c:head[i],a:v[i],b:x,ar,en});v[i]=x;why[i]=1}};
+if(on.dup&&seen.has(key)){log.push({n,c:'',a:'',b:'',ar:`مكرر للصف ${seen.get(key)}، حُذف`,en:`duplicate of row ${seen.get(key)}, removed`});return{o,v,n,why,dup:true}}seen.set(key,n);
+if(on.space)v.forEach((x,i)=>set(i,x.trim().replace(/\s+/g,' '),'مسافات زائدة','extra spaces'));
+if(on.date&&C.date>=0){const d=date(v[C.date]);if(d)set(C.date,d.v,d.sw?'اليوم والشهر مقلوبان':'توحيد الصيغة',d.sw?'day and month were swapped':'one date format')}
+if(on.phone&&C.phone>=0){const p=phone(v[C.phone]);if(p)set(C.phone,p,'توحيد الصيغة','one phone format')}
+if(on.price){for(const k of['price','vat','total'])if(C[k]>=0&&v[C[k]]){const x=num(v[C[k]]);if(x!==null)set(C[k],x,'رقم بدون نص أو فواصل','plain number')}
+if(C.price>=0&&C.vat>=0){const p=num(v[C.price]);if(p!==null&&v[C.price]){const x=Math.round(p*15)/100;if(!v[C.vat])set(C.vat,x,'الضريبة ناقصة، حُسبت 15%','VAT was missing, set to 15%');const g=num(v[C.vat]),T=Math.round((p+(g??x))*100)/100;if(C.total>=0&&g!==null&&num(v[C.total])!==T)set(C.total,T,'المجموع لا يساوي السعر مع الضريبة','total did not equal price plus VAT')}}}
+v.forEach((x,i)=>{if(!x.trim())log.push({n,c:head[i],a:'',b:'',miss:true,ar:'قيمة ناقصة، تحتاج مراجعتك',en:'missing value, needs your review'})});return{o,v,n,why}});return{head,rows,log}};
+const show=()=>{out=clean();const{head,rows,log}=out,f=log.filter(l=>!l.miss).length,m=log.length-f;
+$('#say').textContent=f?t(`أصلحنا ${f} ${f<11&&f>2?'أخطاء':'خطأ'} في ملفك`,`${f} ${f===1?'problem':'problems'} fixed in your file`):t('لا يوجد شيء للإصلاح','Nothing to fix');
+$('#tot').innerHTML=[[rows.length,t('صفوف في الملف','rows in the file')],[rows.filter(r=>r.dup).length,t('صفوف مكررة','duplicates removed')],[m,t('تحتاج مراجعتك','need your review')]].map(x=>`<span><b>${x[0]}</b>${x[1]}</span>`).join('');
+$('#rules').innerHTML=R.map(r=>`<label><input type="checkbox" data-r="${r[0]}" ${on[r[0]]?'checked':''}>${t(r[1],r[2])}</label>`).join('');
+$('#tab').innerHTML=`<thead><tr>${head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.slice(0,500).map(r=>`<tr class="${r.dup?'dup':''}">${r.v.map((x,i)=>`<td dir="auto" class="${r.why[i]?'fix':!r.dup&&!x.trim()?'miss':''}">${r.why[i]&&r.o[i].trim()&&r.o[i].trim()!==x?`<s>${esc(r.o[i].trim())}</s>`:''}${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody>`;
+$('#log').innerHTML=log.slice(0,500).map(l=>`<li><b>${t('الصف','Row')} ${l.n}${l.c?`${t('، ',', ')}${esc(l.c)}`:''}</b>${t(': ',': ')}${t(l.ar,l.en)}${l.b?` <bdi>(${esc(l.a.trim())||t('فارغ','empty')})</bdi>`:''}</li>`).join('')};
+$('#raw').value=raw=$('#raw').value||SAMPLE;ready(show);
+$('#rules').onchange=e=>{on[e.target.dataset.r]=e.target.checked;show();$(`[data-r="${e.target.dataset.r}"]`).focus()};
+$('#raw').oninput=e=>{raw=e.target.value;show()};$('#reset').onclick=()=>{$('#raw').value=raw=SAMPLE;$('#file').value='';show()};
+$('#file').onchange=async e=>{const f=e.target.files[0];if(f){$('#raw').value=raw=await f.text();show()}};
+const csv=a=>'\uFEFF'+a.map(r=>r.map(x=>/[",\n]/.test(x)?`"${String(x).replace(/"/g,'""')}"`:x).join(',')).join('\r\n');
+const dl=(n,a)=>{const u=URL.createObjectURL(new Blob([csv(a)],{type:'text/csv'})),l=document.createElement('a');l.href=u;l.download=n;l.click();setTimeout(()=>URL.revokeObjectURL(u),5000)};
+$('#save').onclick=()=>dl('clean.csv',[out.head,...out.rows.filter(r=>!r.dup).map(r=>r.v)]);
+$('#savelog').onclick=()=>dl('changes.csv',[[t('الصف','Row'),t('العمود','Column'),t('قبل','Before'),t('بعد','After'),t('السبب','Reason')],...out.log.map(l=>[l.n,l.c,l.a,l.b,t(l.ar,l.en)])]);
+}</script></body></html>

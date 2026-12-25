@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="format-detection" content="telephone=no,date=no,address=no,email=no"><title>Cafe loyalty card</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="demo.css">
+<style>
+:root{--bg:#ffc4ce;--ink:#14206b;--pri:#2340c8;--acc:#e0344f;--body:"Baloo Bhaijaan 2";--r:22px;--line:#2340c866;--footink:#ffd9df}
+h1{font-size:clamp(40px,7vw,68px);line-height:1.05;font-weight:800}
+.hero{padding-top:16px}.hero .wrap{display:grid;grid-template-columns:1fr minmax(0,400px);gap:24px clamp(20px,5vw,70px);align-items:center}.hero p{margin:12px 0 20px;font-size:18px;max-width:40ch}
+.mug{position:relative;margin-inline:16px 70px;height:350px}.mug::after{content:"";position:absolute;inset-inline-end:-66px;top:80px;width:96px;height:140px;border:24px solid #2340c8;border-radius:60px;z-index:0}
+.glass{position:relative;z-index:1;height:100%;border:14px solid #2340c8;border-top:0;border-radius:0 0 70px 70px;overflow:hidden;background:#fff}
+.glass div{position:absolute;inset-inline:0;display:grid;place-items:center;font-weight:600;line-height:1.2;overflow:hidden;transition:height .85s cubic-bezier(.45,.05,.2,1),bottom .85s cubic-bezier(.45,.05,.2,1)}
+.glass span{transition:opacity .35s}
+#info{font-size:20px;font-weight:600;margin-top:18px;min-height:3.3em}
+.card{background:#2340c8;color:#fff}.pass{background:#fff;color:#14206b;border-radius:28px;padding:22px;max-width:520px}
+#stamps{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:16px 0}.st{position:relative;aspect-ratio:1;border-radius:50%;border:3px dashed #2340c866;display:grid;place-items:center;font-weight:800;color:#2340c8}
+.ink{position:absolute;inset:-3px;border-radius:50%;background:#e0344f;display:grid;place-items:center;transform:scale(0);opacity:0;transition:transform .3s,opacity .3s}.ink svg{width:62%}.st.on .ink{transform:rotate(var(--a));opacity:1;transition:none}
+.st.free{border-style:solid;border-color:#e0344f;color:#b01c35;font-size:15px}.st.free.go{background:#e0344f;color:#fff;animation:hop .7s 4}@keyframes hop{40%{transform:translateY(-9px) rotate(-6deg)}70%{transform:rotate(5deg)}}
+.menu{background:#fff}.row{display:flex;align-items:baseline;gap:10px;padding:12px 0;font-size:18px}.row i{flex:1;border-bottom:3px dotted #2340c855}
+@media(max-width:680px){.hero .wrap{grid-template-columns:1fr}.mug{height:290px;max-width:340px}#info{min-height:0;margin-top:12px}}
+</style></head><body>
+<header class="top"><a class="logo" href="#top" data-en="Sidra Coffee">قهوة سدرة</a><nav><a href="#card" data-en="My card">بطاقتي</a><a href="#menu" data-en="Menu">القائمة</a></nav><button id="lang"></button></header>
+<main id="top"><section class="band hero"><div class="wrap"><div><h1 data-en="What is in your cup?">وش داخل كوبك؟</h1><p data-en="Tap a drink to see how we build it.">اضغط على المشروب وشوف كيف نحضّره.</p><div class="chips" id="drinks"></div><p id="info" aria-live="polite"></p></div><div class="mug"><div class="glass" id="glass"></div></div></div></section>
+<section class="band card" id="card"><div class="wrap two" style="align-items:center"><div><h2 data-en="Nine cups, then one on us">تسعة أكواب والعاشر علينا</h2><p style="margin-top:12px;max-width:44ch" data-en="The card lives on the customer's phone, so nobody loses a paper card. The cashier adds a stamp at each purchase.">البطاقة في جوال الزبون، فما تضيع مثل الورقية. الكاشير يضيف ختمًا مع كل طلب.</p></div>
+<div class="pass"><h3 id="left" aria-live="polite"></h3><div id="stamps"></div><div class="chips"><button class="btn" id="add"></button><button class="btn alt" id="undo" data-en="Undo">تراجع</button></div></div></div></section>
+<section class="band menu" id="menu"><div class="wrap"><h2 data-en="Menu">القائمة</h2><div class="two" id="list" style="margin-top:14px"></div></div></section></main>
+<footer class="foot"><div class="wrap"><span data-en="Open daily, 6 AM to midnight">يوميًا من 6 صباحًا حتى 12 ليلًا</span><span data-en="Sample cafe. Name and prices are made up.">مقهى للعرض. الاسم والأسعار من وحي الخيال.</span></div></footer>
+<script src="demo.js"></script><script>{
+const L={e:['#4a1f12','إسبريسو','Espresso','#fff'],m:['#f6dcc3','حليب مبخّر','Steamed milk','#14206b'],f:['#fffaf2','رغوة','Foam','#14206b'],w:['#a8d8ee','ماء ساخن','Hot water','#14206b'],i:['#cdeef8','ثلج','Ice','#14206b'],c:['#f3cf95','حليب مكثف','Condensed milk','#14206b'],s:['#d9a441','قهوة بالهيل','Coffee with cardamom','#14206b'],v:['#7a3a1c','قهوة مقطرة','Filter coffee','#fff']};
+const D=[['سبانش لاتيه بارد','Iced Spanish latte',21,[['c',14],['m',34],['i',22],['e',18]]],['فلات وايت','Flat white',17,[['e',28],['m',54],['f',8]]],['كورتادو','Cortado',15,[['e',34],['m',34]]],['أمريكانو','Americano',13,[['w',58],['e',24]]],['إسبريسو','Espresso',10,[['e',30]]],['في 60','V60',19,[['v',78]]],['قهوة سعودية','Saudi coffee',12,[['s',62]]]];
+const X=[['كرواسون زبدة','Butter croissant',12],['كيكة التمر','Date cake',18],['كوكيز شوكولاتة','Chocolate cookie',11],['ساندويتش حلومي','Halloumi sandwich',22],['ماء','Water',3]];
+let d=0,n=6;const cup='<svg viewBox="0 0 40 40" fill="#fff" aria-hidden="true"><path d="M7 12h22l-3 20H10z"/><path d="M28 16q9 0 6 7-2 4-7 4" fill="none" stroke="#fff" stroke-width="3"/></svg>';
+const cupd=()=>{if(!$('#glass div'))$('#glass').innerHTML=Object.entries(L).map(([k,l])=>`<div data-l="${k}" style="background:${l[0]};color:${l[3]};height:0;bottom:0"><span></span></div>`).join('');
+$('#drinks').innerHTML=D.map((x,i)=>`<button class="chip" data-i="${i}" aria-pressed="${i===d}">${t(x[0],x[1])}</button>`).join('');
+// Each ingredient keeps its own layer, always in the same order, so one grows as its neighbour shrinks
+const has=Object.fromEntries(D[d][3]),at={};let y=0;for(const k of 'csvewmfi'){at[k]=[y,has[k]||0];y+=has[k]||0}
+$$('#glass div').forEach(e=>{const [b,h]=at[e.dataset.l];e.style.bottom=b+'%';e.style.height=h+'%';e.firstChild.textContent=t(L[e.dataset.l][1],L[e.dataset.l][2]);e.firstChild.style.opacity=h?1:0});
+$('#info').textContent=`${t(D[d][0],D[d][1])}, ${sar(D[d][2])}`.replace(',',t('،',','))};
+ready(cupd);$('#drinks').onclick=e=>{const b=e.target.closest('button');if(b){d=+b.dataset.i;cupd();$(`#drinks [data-i="${d}"]`).focus();anim($('#info'),[{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}])}};
+const card=()=>{const r=9-n;$('#left').textContent=r?t(r===1?'باقي كوب واحد على المجاني':r===2?'باقي كوبان على المجاني':`باقي ${r} أكواب على المجاني`,`${r} more ${r===1?'cup':'cups'} to a free one`):t('كوبك القادم مجاني','Your next cup is free');
+if(!$('.st'))$('#stamps').innerHTML=Array.from({length:10},(_,i)=>i===9?'<div class="st free"></div>':`<div class="st" style="--a:${[-9,6,-4,11,-7,8,-12,4,-6][i]}deg">${i+1}<div class="ink">${cup}</div></div>`).join('');
+$$('.st').forEach((e,i)=>{if(i===9){e.textContent=t('مجاني','Free');e.classList.toggle('go',!r)}else{e.classList.toggle('on',i<n);$('.ink',e).style.transitionDelay=n?'0s':(8-i)*.05+'s'}});$('#add').textContent=r?t('أضف ختمًا','Add stamp'):t('استخدم الكوب المجاني','Use free cup');$('#undo').disabled=!n};
+// The stamp slams down, the card jolts, and a ring of ink spreads
+const stomp=i=>{const e=$$('.st')[i],k=$('.ink',e),a=getComputedStyle(e).getPropertyValue('--a');e.style.zIndex=2;
+anim(k,[{transform:`translateY(-70px) scale(2.7) rotate(${a})`,opacity:0,easing:'cubic-bezier(.7,0,1,.6)'},{transform:`translateY(-60px) scale(2.5) rotate(${a})`,opacity:1,offset:.25,easing:'cubic-bezier(.8,0,1,.5)'},{transform:`scale(.84) rotate(${a})`,offset:.55},{transform:`scale(1.07) rotate(${a})`,offset:.75},{transform:`scale(1) rotate(${a})`}],{duration:520,easing:'linear'});
+anim(e,[{boxShadow:'0 0 0 0 #e0344f99'},{boxShadow:'0 0 0 20px #e0344f00'}],{duration:480,delay:285,easing:'ease-out'});
+const j=anim($('.pass'),[{transform:'none'},{transform:'translateY(7px) rotate(-.8deg)'},{transform:'translateY(-3px) rotate(.5deg)'},{transform:'none'}],{duration:300,delay:280,easing:'ease-out'});if(j)j.onfinish=()=>e.style.zIndex=''};
+ready(card);$('#add').onclick=()=>{n=n===9?0:n+1;card();if(n)stomp(n-1)};$('#undo').onclick=()=>{n--;card()};
+ready(()=>{const r=a=>a.map(x=>`<div class="row"><b>${t(x[0],x[1])}</b><i></i><span>${sar(x[2])}</span></div>`).join('');$('#list').innerHTML=`<div>${r(D)}</div><div>${r(X)}</div>`});
+}</script></body></html>
