@@ -11,6 +11,8 @@ Working demos for businesses, in Arabic and English. They are samples, not clien
 - `professional/cleaner/`: cleans CSV files in the browser and records every change
 - `professional/shots/`: preview pictures used on the list
 
+- `professional/plans.html`: the two plans and prices. Prices are at the top of its script and must match the client agreement
+
 To add an example, add a row to the `W` list in `professional/index.html` and two pictures (`name-en.webp`, `name-ar.webp`) in `shots/`.
 
 ## Hobbies (`/hobbies`)

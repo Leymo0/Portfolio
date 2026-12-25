@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="format-detection" content="telephone=no,date=no,address=no,email=no"><title>Plans and prices, Khalid Alghamdi</title>
+<meta name="description" content="Two plans for a booking and orders system under your shop's name: SAR 750 and SAR 230 a month, or SAR 1,500 and SAR 180 a month.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shops/demo.css">
+<style>
+@view-transition{navigation:auto}
+:root{--bg:#fff;--ink:#14171a;--pri:#14171a;--acc:#1f44d6;--body:"Instrument Sans","IBM Plex Sans Arabic";--r:6px;--line:#14171a33}
+body{font-size:17px}h1,h2,h3{font-weight:600;letter-spacing:-.02em}[lang=ar] h1,[lang=ar] h2,[lang=ar] h3{letter-spacing:0;line-height:1.35}h1{font-size:clamp(34px,4.8vw,56px)}
+.intro{padding-bottom:0}.intro p{margin-top:14px;font-size:19px;max-width:52ch}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px}
+.plan{text-align:start;border:2px solid var(--line);background:#fff;border-radius:10px;padding:22px;display:grid;gap:6px;align-content:start;transition:background .35s,color .35s,border-color .35s,transform .35s cubic-bezier(.2,1.4,.4,1)}
+.plan[aria-pressed=true]{background:#1f44d6;color:#fff;border-color:#1f44d6;transform:scale(1.015)}.plan b{font-size:21px;font-weight:600}.plan strong{font-size:clamp(28px,4vw,42px);line-height:1.15;font-weight:600}
+.go{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:36px clamp(24px,5vw,72px);align-items:start}.go h2{font-size:24px;margin-bottom:12px}.go section+section{margin-top:34px}
+.bill{background:#14171a;color:#fff;border-radius:10px;padding:26px;position:sticky;top:84px}.bill dl{margin:16px 0 20px;display:grid;gap:14px}.bill dl div{display:flex;justify-content:space-between;gap:16px;align-items:baseline;border-bottom:1px solid #fff3;padding-bottom:12px}.bill dd{margin:0;font-size:22px;font-weight:600;white-space:nowrap}.bill .btn{width:100%;min-height:56px;font-size:18px}.bill p{font-size:15px;margin-top:14px}
+.in{list-style:none;margin:0;padding:0}.in li{padding:11px 0;border-bottom:1px solid var(--line)}
+@media(max-width:860px){.go{grid-template-columns:1fr}.bill{position:static}}@media(max-width:560px){.pick{grid-template-columns:1fr}.plan{padding:18px}}
+</style></head><body>
+<header class="top"><a class="logo" href="index.html" data-en="Khalid Alghamdi">خالد الغامدي</a><nav><a href="index.html#work" data-en="Examples">النماذج</a><a href="index.html#talk" data-en="Contact">تواصل</a></nav><button id="lang"></button></header>
+<main><section class="band intro"><div class="wrap"><h1 data-en="A booking and orders system under your shop's name">نظام حجز وطلبات باسم محلك</h1><p data-en="Pick the plan that suits you and see what you pay, and when. The system is the same in both.">اختر الباقة المناسبة وشوف كم تدفع ومتى. النظام نفسه في الباقتين.</p></div></section>
+<section class="band" style="padding-top:28px"><div class="wrap go"><div>
+<section><h2 data-en="Your plan">الباقة</h2><div class="pick" id="pick"></div></section>
+<section><h2 data-en="Your business">نشاطك</h2><div class="chips" id="biz"></div></section>
+<section><h2 data-en="What you get">وش تحصل عليه</h2><ul class="in"><li data-en="A customer page in Arabic and English, with your logo, services and prices">صفحة للزبائن بالعربي والإنجليزي، بشعارك وخدماتك وأسعارك</li><li data-en="A staff screen: orders arrive with a sound, and you can add, edit and print a receipt">شاشة للموظفين: الطلب يوصل مع صوت، وتقدر تضيف وتعدل وتطبع إيصال</li><li data-en="One hour of staff training and a one-week trial in your shop">تدريب الموظفين لمدة ساعة، وتجربة أسبوع في محلك</li><li data-en="Hosting, backups, fixes, and small changes up to one hour a month">الاستضافة والنسخ الاحتياطي وإصلاح الأعطال، وتعديلات بسيطة حتى ساعة شهريًا</li></ul></section>
+<section><h2 data-en="Not included">لا يشمل</h2><p data-en="Official tax invoices, online payment for your customers, automatic WhatsApp messages, devices and printers, and the yearly web address fee. Ask me for a price on any of them.">الفواتير الضريبية الرسمية، والدفع الإلكتروني لزبائنك، ورسائل واتساب التلقائية، والأجهزة والطابعات، ورسوم عنوان الموقع السنوية. اسألني عن سعر أي منها.</p></section></div>
+<aside class="bill"><h2 id="bt"></h2><dl aria-live="polite"><div><dt data-en="Before we start">قبل البدء</dt><dd id="a"></dd></div><div><dt data-en="When it goes live">عند الإطلاق</dt><dd id="b"></dd></div><div><dt data-en="Every month after that">كل شهر بعدها</dt><dd id="c"></dd></div></dl><a class="btn wa" id="ask" target="_blank" rel="noopener"></a><p id="min"></p><p data-en="You pay nothing here. We agree on the details and sign a short agreement first.">ما تدفع شيء من هنا. نتفق على التفاصيل ونوقّع اتفاقية قصيرة أولًا.</p></aside></div></section></main>
+<footer class="foot"><div class="wrap"><span data-en="Prices are for one branch. Larger systems are priced separately.">الأسعار لفرع واحد. الأنظمة الأكبر لها تسعير منفصل.</span><a href="mailto:khalid.albani.alghamdi@gmail.com" dir="ltr">khalid.albani.alghamdi@gmail.com</a></div></footer>
+<script>try{if(!localStorage.getItem('demo-lang'))localStorage.setItem('demo-lang',navigator.language.startsWith('ar')?'ar':'en')}catch{}</script>
+<script src="shops/demo.js"></script><script>{
+// name, setup, monthly, minimum note. Change prices here; the agreement must match.
+const P=[[['الأولى: بداية أخف','Plan 1: lower start'],750,230,['التزام أول 6 أشهر، وبعدها شهري.','6-month minimum, then month to month.']],[['الثانية: شهري أقل','Plan 2: lower monthly'],1500,180,['بدون حد أدنى. أوفر لك بعد 15 شهرًا.','No minimum. Costs less overall after 15 months.']]];
+const Z=[['صالون حلاقة','Barber'],['مقهى','Cafe'],['مطعم','Restaurant'],['صيانة منزلية','Home repairs'],['ورشة سيارات','Garage'],['نشاط آخر','Something else']];
+let p=0,z=0;
+const draw=()=>{$('#pick').innerHTML=P.map((x,i)=>`<button type="button" class="plan" data-p="${i}" aria-pressed="${i===p}"><b>${t(...x[0])}</b><strong>${sar(x[1])}</strong><span>${t('تجهيز مرة واحدة، ثم','setup, one time, then')} <b>${sar(x[2])}</b> ${t('شهريًا','a month')}</span><span>${t(...x[3])}</span></button>`).join('');
+$('#biz').innerHTML=Z.map((x,i)=>`<button type="button" class="chip" data-z="${i}" aria-pressed="${i===z}">${t(...x)}</button>`).join('');bill()};
+const bill=()=>{const x=P[p];$('#bt').textContent=t(...x[0]);count($('#a'),x[1]/2,sar);count($('#b'),x[1]/2,sar);count($('#c'),x[2],sar);$('#min').textContent=t(...x[3]);$('#ask').textContent=t('اطلب هذه الباقة على واتساب','Ask for this plan on WhatsApp');
+const m=Z[z],o=z===Z.length-1;$('#ask').href='https://wa.me/966562600014?text='+encodeURIComponent(t(`السلام عليكم خالد، أبغى الباقة ${x[0][0]} (${sar(x[1])} تجهيز و${sar(x[2])} شهريًا)${o?'':` لنشاطي: ${m[0]}`}`,`Hello Khalid, I would like ${x[0][1]} (${sar(x[1])} setup and ${sar(x[2])} a month)${o?'':` for my business: ${m[1]}`}`))};
+ready(draw);
+$('#pick').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;p=+b.dataset.p;$$('.plan').forEach((x,i)=>x.setAttribute('aria-pressed',i===p));bill();anim($('#bt'),[{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}])};
+$('#biz').onclick=e=>{const b=e.target.closest('[data-z]');if(!b)return;z=+b.dataset.z;$$('#biz .chip').forEach((x,i)=>x.setAttribute('aria-pressed',i===z));bump(b);bill()};
+}</script></body></html>
