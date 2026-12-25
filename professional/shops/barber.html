@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="format-detection" content="telephone=no,date=no,address=no,email=no"><title>Barber booking</title>
 <link href="https://fonts.googleapis.com/css2?family=Changa:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="demo.css">
+<link rel="stylesheet" href="demo.css"><link rel="stylesheet" href="desk.css">
 <style>
 :root{--bg:#fff;--ink:#14285c;--pri:#14285c;--acc:#d21f33;--body:Changa;--r:4px;--line:#14285c55;--footink:#fff}
 .pole{height:92px;overflow:hidden;position:relative;border-block:10px solid #14285c}.pole::before{content:"";position:absolute;inset:0 -170px;background:repeating-linear-gradient(-55deg,#fff 0 34px,#d21f33 34px 68px,#fff 68px 102px,#14285c 102px 136px);animation:roll 7s linear infinite}
@@ -13,8 +13,8 @@ fieldset{border:0;padding:0;margin:0 0 30px}legend{font-weight:800;font-size:21p
 .men{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.men button{border:2px solid #14285c33;background:#eaf0fb;border-radius:4px;padding:0 0 8px;overflow:hidden}.men svg{width:100%;display:block}.men button[aria-pressed=true]{border-color:#d21f33;background:#d21f33;color:#fff}
 .tick{position:sticky;top:80px;background:#14285c;color:#fff;padding:22px;-webkit-mask:radial-gradient(circle at 0 70%,#0000 11px,#000 12px) 0 0/51% 100% no-repeat,radial-gradient(circle at 100% 70%,#0000 11px,#000 12px) 100% 0/51% 100% no-repeat;mask:radial-gradient(circle at 0 70%,#0000 11px,#000 12px) 0 0/51% 100% no-repeat,radial-gradient(circle at 100% 70%,#0000 11px,#000 12px) 100% 0/51% 100% no-repeat}
 .tick dl{margin:12px 0;display:grid;grid-template-columns:auto 1fr;gap:6px 16px}.tick dd{margin:0;text-align:end;font-weight:600}.tick .btn{width:100%;background:#d21f33}.tick .err{color:#ffc2c8}.big{font-size:40px;font-weight:800;line-height:1.1}
-.own{background:#eaf0fb}.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:24px;margin-top:20px}.cols p{background:#fff;border-inline-start:0;padding:10px 14px;margin-top:8px}.cols p.new{animation:slide .6s cubic-bezier(.2,1.3,.4,1);background:#d21f33;color:#fff}
-@keyframes slide{from{opacity:0;transform:translateY(-24px) scale(.94)}}.men svg{transition:transform .3s}@media(hover:hover){.men button:hover svg{transform:translateY(-4px)}}@keyframes roll{to{transform:translateX(166.03px)}}
+.own{background:#eaf0fb}
+.men svg{transition:transform .3s}@media(hover:hover){.men button:hover svg{transform:translateY(-4px)}}@keyframes roll{to{transform:translateX(166.03px)}}
 .per{border:2px solid #14285c;border-radius:4px;margin-bottom:14px;overflow:hidden}.per>header{display:flex;align-items:center;gap:12px;background:#eaf0fb;padding-inline-end:6px}.per.open>header{background:#14285c;color:#fff}
 .hd{flex:1;display:grid;text-align:start;border:0;background:none;padding:12px 16px;line-height:1.45}.hd b{font-size:20px;font-weight:800}.x{width:44px;height:44px;border:0;background:none;font-size:24px}
 .in{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.3,.9,.3,1)}.in>div{overflow:hidden;visibility:hidden;transition:visibility .45s}.per.open .in{grid-template-rows:1fr}.per.open .in>div{visibility:visible}
@@ -24,13 +24,13 @@ fieldset{border:0;padding:0;margin:0 0 30px}legend{font-weight:800;font-size:21p
 .who{padding:12px 0;border-top:1px dashed #fff6}.who b{font-size:18px}.who div{display:flex;justify-content:space-between;gap:12px}#sum{margin-top:12px}.all{border-top:2px solid #fff;padding-top:12px;margin-top:4px;display:grid;gap:4px}.all div{display:flex;justify-content:space-between;gap:12px}
 @media(max-width:800px){.go{grid-template-columns:1fr}.tick{position:static}}@media(max-width:420px){.men{grid-template-columns:1fr 1fr}}
 </style></head><body>
-<header class="top"><a class="logo" href="#top" data-en="Moos Barbers">صالون موس</a><nav><a href="#book" data-en="Book">الحجز</a><a href="#own" data-en="Owner's view">شاشة صاحب الصالون</a></nav><button id="lang"></button></header>
+<header class="top"><a class="logo" href="#top" data-en="Moos Barbers">صالون موس</a><nav><a href="#book" data-en="Book">الحجز</a></nav><button id="lang"></button></header>
 <main id="top"><div class="pole"></div><section class="band intro"><div class="wrap"><h1 data-en="Your chair is waiting. You are not.">كرسيك ينتظرك، مو أنت</h1><p data-en="Book for yourself, the kids or a friend together. Everyone gets their own service, barber and time.">احجز لك ولأولادك أو صديقك مع بعض، ولكل شخص خدمته وحلاقه ووقته.</p></div></section>
 <section class="band" id="book" style="padding-top:0"><div class="wrap go"><div><fieldset><legend data-en="Day">اليوم</legend><div class="days" id="days"></div></fieldset><div id="ppl"></div><button class="add" id="add" data-en="Add 1 more person">أضف شخصًا آخر</button></div>
-<aside class="tick"><h3 data-en="Your booking">حجزك</h3><div id="sum"></div><div class="all" id="all"></div><p class="big" id="tot"></p><p class="err" id="err" role="alert"></p><button class="btn" id="send" data-en="Confirm booking">أكّد الحجز</button></aside></div></section>
-<section class="band own" id="own"><div class="wrap"><h2 data-en="What the owner sees">وش يشوف صاحب الصالون</h2><p id="oday" style="font-weight:800;font-size:20px"></p><p style="margin-top:8px" data-en="Confirm a booking above and it appears here under the right barber.">أكّد حجزًا من فوق ويظهر هنا تحت الحلاق المناسب.</p><div class="cols" id="cols"></div></div></section></main>
+<aside class="tick"><h3 data-en="Your booking">حجزك</h3><div id="sum"></div><div class="all" id="all"></div><p class="big" id="tot"></p><p class="err" id="err" role="alert"></p><button class="btn" id="send" data-en="Send booking">أرسل الحجز</button></aside></div></section>
+<section class="band own" id="own"><div class="wrap"><h2 data-en="What the owner sees">وش يشوف صاحب الصالون</h2><p style="margin:10px 0 18px;max-width:56ch" data-en="New bookings arrive with a sound. Confirm them, add walk-ins by hand, see each barber's day and print the receipt.">الحجز الجديد يوصل مع صوت. أكّده، وأضف زبائن الحضور بنفسك، وشوف يوم كل حلاق واطبع الإيصال.</p><button class="btn" data-desk data-en="Open the staff screen">افتح شاشة الموظفين</button></div></section></main>
 <footer class="foot"><div class="wrap"><span data-en="Daily, 1 PM to 11 PM">يوميًا من 1 ظهرًا حتى 11 مساءً</span><span data-en="Sample barbershop. Names and prices are made up.">صالون للعرض. الأسماء والأسعار من وحي الخيال.</span></div></footer>
-<script src="demo.js"></script><script>{
+<script src="demo.js"></script><script src="desk.js"></script><script>{
 // name ar, name en, price, minutes, a = adults, k = kids
 const S=[['قص شعر','Haircut',40,30,'a'],['تحديد لحية','Beard trim',25,20,'a'],['قص أطفال','Kids haircut',30,25,'k'],['غسيل وتصفيف','Wash and style',20,15,'ak'],['تنظيف بشرة','Face treatment',60,40,'a'],['صبغة','Hair colour',80,45,'a']];
 const B=[['أي حلاق متاح','Any barber','#c9d4ea',''],['سامي','Sami','#e8b48c','#1c1310'],['يوسف','Yousef','#c98a5e','#2a1a12'],['عمر','Omar','#f0c4a0','#5a3214']];
@@ -38,15 +38,19 @@ const face=(x,i)=>i?`<svg viewBox="0 0 100 90" aria-hidden="true"><path d="M14 9
 const OPEN=13*60,SHUT=23*60,MAX=6,KEY='demo-form-barber';
 const hm=m=>clock(`${Math.floor(m/60)}:${pad(m%60)}`),pad=n=>String(n).padStart(2,'0');
 const days=[];{for(let i=0;days.length<7;i++){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+i);if(i||new Date().getHours()<21)days.push(d)}}
-// Sample bookings already in each barber's diary, the same every time for a given date
-const N=[['فهد','Fahad'],['ماجد','Majed'],['تركي','Turki'],['نواف','Nawaf'],['هاني','Hani'],['بدر','Badr'],['زياد','Ziad']],diary={};
-const book=(d,b)=>diary[days[d].getTime()+'-'+b]??=[0,1,2].map(i=>{const h=days[d].getDate()*7+b*5+i*3,x=S[[0,1,4][h%3]],n=N[h%7];return{at:OPEN+60+i*180+(h%4)*30,len:x[3],ar:`${n[0]}، ${x[0]}`,en:`${n[1]}, ${x[1]}`}});
+const ms=(d,m)=>new Date(days[d]).setMinutes(m);
+const desk=Desk({key:'barber',name:['صالون موس','Moos Barbers'],no:301,tune:[988,1319],types:[{k:'b',n:['الحجوزات','Bookings'],book:true,open:OPEN,shut:SHUT,step:15,word:['حجزك','Your booking'],add:['أضف حجزًا','Add booking'],del:['ألغِ الحجز','Cancel booking'],resL:['الحلاق','Barber'],itemL:['الخدمات','Services'],items:S.map(x=>x.slice(0,4)),res:B.slice(1).map(x=>[x[0],x[1]]),
+stages:[[['طلبات جديدة','New requests'],['أكّد الحجز','Confirm']],[['مؤكد','Confirmed'],['جلس على الكرسي','In the chair']],[['على الكرسي','In the chair'],['خلصنا، استلم المبلغ','Finished, take payment']],[['مكتمل','Done']]]}],
+// The same diary every time for a given date
+seed:c=>{for(let i=0;i<8;i++)for(let b=0;b<3;b++)for(let k=0;k<3;k++){const h=new Date(c.at(i,0)).getDate()*7+b*5+5+k*3;c.book({who:FOLK[h%7],at:c.at(i,OPEN+60+k*180+h%4*30),res:b,lines:[c.line([0,1,4][h%3])]})}
+const s=c.soon('b',55);c.put({who:['سلمان','Salman'],tel:'0551234567',...s,lines:[c.line(0),c.line(1)],hot:1})},
+sample:c=>{const i=[0,1,2,4][Math.random()*4|0];return{who:FOLK[Math.random()*8|0],tel:'0559876543',...c.soon('b',S[i][3]),lines:[c.line(i)]}},change:()=>refresh()});
 const fresh=(kid=false)=>({ar:'',en:'',kid,sv:[kid?2:0],b:0,at:null});
 let day=0,open=1,ppl=[{...fresh(true),ar:'ريان',en:'Ryan',b:1},{...fresh(),ar:'مساعد',en:'Moussad',sv:[1]}];
 try{const o=JSON.parse(sessionStorage.getItem(KEY));if(o?.ppl?.length){ppl=o.ppl;open=o.open;day=Math.min(o.day,6)}}catch{}
 const keep=()=>{try{sessionStorage.setItem(KEY,JSON.stringify({ppl,open,day}))}catch{}};
 const nm=(p,i)=>t(p.ar,p.en).trim()||t(`الشخص ${i+1}`,`Person ${i+1}`),mins=p=>p.sv.reduce((a,i)=>a+S[i][3],0),cost=p=>p.sv.reduce((a,i)=>a+S[i][2],0),names=(p,l=lang)=>p.sv.map(i=>S[i][l==='ar'?0:1]).join(l==='ar'?'، ':', ');
-const hit=(a,la,b,lb)=>a<b+lb&&b<a+la,free=(b,at,len)=>at+len<=SHUT&&!book(day,b).some(x=>hit(at,len,x.at,x.len))&&(day||days[0].toDateString()!==new Date().toDateString()||new Date(days[0]).setMinutes(at)>Date.now());
+const hit=(a,la,b,lb)=>a<b+lb&&b<a+la,free=(b,at,len)=>at+len<=SHUT&&ms(day,at)>Date.now()&&!desk.taken('b',b-1,ms(day,at),len);
 // Finds a barber for everyone at their chosen times, or null if two people would clash
 const solve=list=>{const P=list.map((p,i)=>({p,i})).filter(x=>x.p.at!==null).sort((a,b)=>(a.p.b?0:1)-(b.p.b?0:1)),got={};
 const go=k=>{if(k===P.length)return true;const{p,i}=P[k],len=mins(p);for(const b of p.b?[p.b]:[1,2,3]){if(!free(b,p.at,len))continue;if(P.slice(0,k).some(q=>got[q.i]===b&&hit(p.at,len,q.p.at,mins(q.p))))continue;got[i]=b;if(go(k+1))return true;delete got[i]}return false};return go(0)?got:null};
@@ -71,9 +75,10 @@ const card=(i,sel)=>{const e=$(`.per[data-i="${i}"]`);$('.hd b',e).textContent=n
 const sum=()=>{const g=solve(ppl)||{},T=ppl.filter(p=>p.at!==null);$('#sum').innerHTML=ppl.map((p,i)=>`<div class="who"><div><b>${esc(nm(p,i))}</b><b>${sar(cost(p))}</b></div><div><span>${names(p)||t('بدون خدمة','No service')}</span><span>${mins(p)}${t(' دقيقة',' min')}</span></div><div><span>${p.at===null?t('لم يُختر الوقت','No time yet'):`${hm(p.at)} ${t('إلى','to')} ${hm(p.at+mins(p))}`}</span><span>${p.b||!g[i]?t(B[p.b][0],B[p.b][1]):t(B[g[i]][0],B[g[i]][1])}</span></div></div>`).join('');
 const a=Math.min(...T.map(p=>p.at)),z=Math.max(...T.map(p=>p.at+mins(p)));$('#all').innerHTML=`<div><span>${dayName(days[day])} ${dayDate(days[day])}</span><span>${t('عدد الأشخاص: ','People: ')}${ppl.length}</span></div>${T.length?`<div><span>${t('من','From')} ${hm(a)} ${t('إلى','to')} ${hm(z)}</span><b id="span"></b></div>`:''}`;if(T.length){const e=$('#span');e.now=sum.was??z-a;count(e,z-a,v=>`${v}${t(' دقيقة',' min')}`);sum.was=z-a}
 count($('#tot'),ppl.reduce((x,p)=>x+cost(p),0),sar);$('#err').textContent=note;keep()};
-const own=()=>{$('#oday').textContent=`${dayName(days[day])} ${dayDate(days[day])}`;$('#cols').innerHTML=[1,2,3].map(b=>`<div><h3>${t(B[b][0],B[b][1])}</h3>${[...book(day,b)].sort((x,y)=>x.at-y.at).map(r=>`<p class="${r.mine?'new':''}"><b>${hm(r.at)} ${t('إلى','to')} ${hm(r.at+r.len)}</b><br>${esc(t(r.ar,r.en))}</p>`).join('')}</div>`).join('')};
 if(ppl.every(p=>p.at===null)){reday();if(ppl.some(p=>p.at===null)&&day<6){day++;reday()}}
-const draw=()=>{dayrow();cards();sum();own()};ready(draw);
+const draw=()=>{dayrow();cards();sum()};ready(draw);
+// After the staff change the diary, drop any time that was just taken
+const refresh=()=>{ppl.forEach((p,i)=>{if(p.at!==null&&!solve(ppl))settle(i)});draw()};
 $('#days').onclick=e=>{const x=e.target.closest('button');if(!x)return;const l=$('#days').scrollLeft;day=+x.dataset.d;reday();draw();$('#days').scrollLeft=l;$(`[data-d="${day}"]`).focus({preventScroll:true})};
 $('#ppl').addEventListener('click',e=>{const x=e.target.closest('button'),c=e.target.closest('.per');if(!x)return;const i=+c.dataset.i,p=ppl[i];
 if(x.matches('.hd')){open=open===i?-1:i;$$('.per').forEach((q,j)=>{q.classList.toggle('open',j===open);$('.hd',q).setAttribute('aria-expanded',j===open)});if(open===i)card(i);keep();return}
@@ -86,5 +91,5 @@ $('#add').onclick=()=>{ppl.push(fresh());open=ppl.length-1;ppl[open].at=early(op
 $('#send').onclick=()=>{const bad=(i,m)=>{note=m;$('#err').textContent=m;if(open!==i){open=i;cards()}anim($(`.per[data-i="${i}"]`),[{translate:'0'},{translate:'-7px'},{translate:'7px'},{translate:'0'}],{duration:260,easing:'ease-out'})};
 for(const[i,p]of ppl.entries()){if(!t(p.ar,p.en).trim())return bad(i,t(`اكتب اسم الشخص ${i+1}`,`Enter a name for person ${i+1}`));if(!p.sv.length)return bad(i,t(`اختر خدمة لـ ${nm(p,i)}`,`Choose a service for ${nm(p,i)}`));if(p.at===null)return bad(i,t(`اختر وقتًا لـ ${nm(p,i)}`,`Choose a time for ${nm(p,i)}`))}
 const g=solve(ppl);if(!g)return;const total=ppl.reduce((x,p)=>x+cost(p),0),txt=[t(`حجز جديد لعدد ${ppl.length}`,`New booking for ${ppl.length}`),`${dayName(days[day])} ${dayDate(days[day])}`,...ppl.flatMap((p,i)=>['',`${nm(p,i)} (${p.kid?t('طفل','kid'):t('بالغ','adult')})`,`${names(p)}: ${sar(cost(p))}`,`${hm(p.at)} ${t('إلى','to')} ${hm(p.at+mins(p))}${t('، ',', ')}${t(B[g[i]][0],B[g[i]][1])}`]),'',t('المجموع: ','Total: ')+sar(total)].join('\n');
-ppl.forEach((p,i)=>{const a=p.ar.trim(),e=p.en.trim();book(day,g[i]).push({at:p.at,len:mins(p),ar:`${a}، ${names(p,'ar')}`,en:`${e}, ${names(p,'en')}`,mine:true})});ppl=[fresh()];open=0;ppl[0].at=early(0);sum.was=undefined;note='';draw();message(t('تم تأكيد الحجز','Booking confirmed'),txt)};
+desk.add(ppl.map((p,i)=>({who:[p.ar.trim(),p.en.trim()],at:ms(day,p.at),res:g[i]-1,lines:p.sv.map(j=>desk.line(j)),info:ppl.length>1?[[['مع مجموعة','In a group'],[`${i+1} من ${ppl.length}`,`${i+1} of ${ppl.length}`]]]:[],note:p.kid?['طفل','Child']:''})),true);ppl=[fresh()];open=0;ppl[0].at=early(0);sum.was=undefined;note='';draw();message(t('وصل طلب الحجز للصالون','Your booking has reached the salon'),txt,[],true)};
 }</script></body></html>

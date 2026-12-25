@@ -24,17 +24,17 @@ h1{font-weight:400;font-size:clamp(40px,8vw,72px);line-height:1.05}
 .say{grid-column:1/-1;order:-1;color:#2b1024;padding-top:4px;min-height:3.4em}
 .road{background:#5b3a52;color:#fff;padding:26px max(5vw,16px) 40px}
 #view{display:none;position:fixed;inset:0;flex-direction:column;background:#fff;z-index:9}#view.on{display:flex;height:100vh;height:100dvh}
-#bar{display:flex;align-items:center;gap:12px;background:#3b1230;color:#fff;padding:0 12px;font-size:14px}#bar a{padding:11px 4px;font-weight:700;margin-inline-end:auto}
+#bar{display:flex;align-items:center;gap:12px;background:#3b1230;color:#fff;padding:0 12px;font-size:14px}#bar a{padding:11px 4px;font-weight:700}#bar .smp{margin-inline-end:auto;opacity:.85}#bar #want{background:#0b7a43;padding:8px 14px;border-radius:8px;text-decoration:none;margin-block:5px}
 iframe{border:0;flex:1;width:100%}
 </style></head><body>
 <div id="home">
 <header class="top"><span class="logo" data-en="Khalid Alghamdi">خالد الغامدي</span><a href="../index.html" data-en="All work" style="padding:10px 0">كل الأعمال</a><button id="lang"></button></header>
 <main><div class="band intro"><div class="wrap"><h1 data-en="Pick your shop and try it">اختر محلك وجرّبه</h1>
-<p data-en="Each door opens a working website or app for that kind of business. Tap, order and book as your customer would.">كل باب يفتح موقعًا أو تطبيقًا يعمل لهذا النوع من الأعمال. اطلب واحجز كأنك زبون عندك.</p></div></div>
+<p data-en="Each door opens a working website or app for that kind of business. Order and book as your customer would, then open the staff screen and see it arrive.">كل باب يفتح موقعًا أو تطبيقًا يعمل لهذا النوع من الأعمال. اطلب واحجز كأنك زبون عندك، ثم افتح شاشة الموظفين وشوف الطلب يوصل.</p></div></div>
 <div class="street" id="street"></div></main>
 <footer class="road" data-en="These are samples. Shop names, prices and people are made up. The Albani Optical page is a design concept, not the shop's official website.">هذه نماذج للعرض. أسماء المحلات والأسعار والأشخاص من وحي الخيال. صفحة ألباني للبصريات تصميم مقترح وليست الموقع الرسمي للمحل.</footer>
 </div>
-<div id="view"><div id="bar"><a href="#home" data-en="All examples">كل النماذج</a><span data-en="Sample for demonstration">نموذج للعرض</span></div></div>
+<div id="view"><div id="bar"><a href="#home" data-en="All examples">كل النماذج</a><span class="smp" data-en="Sample">نموذج للعرض</span><a id="want" target="_blank" rel="noopener" data-en="I want one like this">أبغى مثله</a></div></div>
 <script src="demo.js"></script>
 <script>{
 const S=[
@@ -49,8 +49,8 @@ const S=[
 ['invoices','دفتر الفواتير','Daftar Invoices','فواتير وعملاء ودخل الشهر للمحلات الصغيرة','Invoices, clients and income for small shops','#5a2a82','#fff','#e6d8f3','<path d="M30 8h60v82l-10-7-10 7-10-7-10 7-10-7-10 7z" fill="#fff" stroke="#5a2a82" stroke-width="5"/><path d="M42 28h36M42 42h36M42 56h20" stroke="#5a2a82" stroke-width="5"/>']];
 const peek='IntersectionObserver'in window&&matchMedia('(hover:none)').matches?new IntersectionObserver(a=>a.forEach(x=>x.target.classList.toggle('peek',x.isIntersecting)),{rootMargin:'-38% 0px -38% 0px'}):null;
 ready(()=>{$('#street').innerHTML=S.map(s=>`<a class="shop" href="#${s[0]}" style="--c:${s[5]};--o:${s[6]};--w:${s[7]}"><div class="sign">${t(s[1],s[2])}</div><div class="awn"></div><div class="front"><p class="say">${t(s[3],s[4])}</p><div class="win"><svg viewBox="0 0 120 100" aria-hidden="true">${s[8]}</svg></div><div class="door"><div class="leaf"></div></div></div></a>`).join('');if(peek)$$('.shop').forEach(e=>peek.observe(e))});
-const go=()=>{const id=location.hash.slice(1),ok=S.some(s=>s[0]===id);$('iframe')?.remove();$('#view').classList.toggle('on',ok);$('#home').inert=ok;document.body.style.overflow=ok?'hidden':'';
-if(ok){const f=document.createElement('iframe');f.src=id+'.html';f.title=S.find(s=>s[0]===id)[2];f.allow='clipboard-write';$('#view').append(f)}
+const go=()=>{const [id,staff]=location.hash.slice(1).split('/'),ok=S.some(s=>s[0]===id);$('iframe')?.remove();$('#view').classList.toggle('on',ok);$('#home').inert=ok;document.body.style.overflow=ok?'hidden':'';
+if(ok){const f=document.createElement('iframe');f.src=id+'.html'+(staff?'#staff':'');const w=S.find(s=>s[0]===id);$('#want').href='https://wa.me/966562600014?text='+encodeURIComponent(t(`السلام عليكم خالد، أبغى مثل نموذج ${w[1]} لمحلي`,`Hello Khalid, I would like something like the ${w[2]} demo for my business`));f.title=S.find(s=>s[0]===id)[2];f.allow='clipboard-write';$('#view').append(f)}
 else{try{sessionStorage.clear();const l=localStorage.getItem('demo-lang');if(l&&l!==lang){lang=l;applyLang();renders.forEach(f=>f())}}catch{}}};
 addEventListener('hashchange',go);go();
 // On a tap or click the door swings fully open first, then the demo loads

@@ -42,7 +42,7 @@ const dayDate = d => d.toLocaleDateString(loc(), { day: 'numeric', month: 'short
 const clock = s => { const [h, m] = s.split(':'); return `${h % 12 || 12}:${m} ${+h < 12 ? t('ص', 'AM') : t('م', 'PM')}`; };
 
 // Day and time picker. closed = weekday numbers with no bookings (5 = Friday)
-function picker(el, { times, closed = [], key = () => 0, change = () => {} }) {
+function picker(el, { times, closed = [], key = () => 0, change = () => {}, taken }) {
   const st = { day: 0, time: null }, days = [];
   for (let i = 0; days.length < 7; i++) {
     const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + i);
@@ -53,7 +53,7 @@ function picker(el, { times, closed = [], key = () => 0, change = () => {} }) {
   }
   const free = (d, s, i) => {
     const at = new Date(d); at.setHours(...s.split(':'));
-    return at > new Date() && (d.getDate() * 3 + i * 5 + key()) % 4 !== 0;
+    return at > new Date() && (taken ? !taken(+at) : (d.getDate() * 3 + i * 5 + key()) % 4 !== 0);
   };
   st.draw = () => {
     const d = days[st.day];
@@ -69,6 +69,7 @@ function picker(el, { times, closed = [], key = () => 0, change = () => {} }) {
     $(b.dataset.d ? `[data-d="${b.dataset.d}"]` : `[data-s="${b.dataset.s}"]`, el)?.focus({ preventScroll: true });
     change();
   });
+  st.at = () => { const d = new Date(days[st.day]); d.setHours(...st.time.split(':')); return +d; };
   st.text = () => `${dayName(days[st.day])} ${dayDate(days[st.day])}، ${clock(st.time)}`.replace('،', t('،', ','));
   ready(st.draw);
   return st;
@@ -76,10 +77,11 @@ function picker(el, { times, closed = [], key = () => 0, change = () => {} }) {
 
 const canSend = f => { try { return !!f.length && navigator.canShare?.({ files: f }); } catch { return false; } };
 // Shows the exact message the business would receive, ready to open in WhatsApp
-function message(title, text, files = []) {
+// desk: also offer a look at the staff screen, where it has just arrived
+function message(title, text, files = [], desk = false) {
   let d = $('#msg');
   if (!d) { d = document.createElement('dialog'); d.id = 'msg'; document.body.append(d); }
-  d.innerHTML = `<h3>${esc(title)}</h3><pre dir="auto">${esc(text)}</pre><div class="chips">${canSend(files) ? `<button class="btn wa" id="share">${t('أرسل مع الصور', 'Send with photos')}</button>` : ''}
+  d.innerHTML = `<h3>${esc(title)}</h3><pre dir="auto">${esc(text)}</pre><div class="chips">${desk ? `<button class="btn" data-desk style="flex-basis:100%">${t('شوف كيف وصل للموظفين', 'See it arrive on the staff screen')}</button>` : ''}${canSend(files) ? `<button class="btn wa" id="share">${t('أرسل مع الصور', 'Send with photos')}</button>` : ''}
     <a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(text)}">${t('افتح في واتساب', 'Open in WhatsApp')}</a>
     <button class="btn alt" id="copy">${t('انسخ', 'Copy')}</button><button class="btn alt" id="shut">${t('إغلاق', 'Close')}</button></div>`;
   $('#shut', d).onclick = () => d.close();
@@ -91,7 +93,21 @@ function message(title, text, files = []) {
     try { await navigator.share({ files, text }); }
     catch (x) { if (x.name !== 'AbortError') e.target.replaceWith(Object.assign(document.createElement('p'), { textContent: t('لم تُرفق الصور هنا. افتح واتساب ثم أضفها في المحادثة.', 'Photos could not be attached here. Open WhatsApp and add them in the chat.') })); }
   };
-  d.showModal();
+  d.showModal(); return d;
+}
+
+// Prints a receipt. The demos open inside a frame and iPhones print the outer page, so it is handed to that page.
+const host = () => { try { if (parent !== window && parent.document.body) return parent; } catch {} return window; };
+const unprint = () => $$('[data-slip]', host().document).forEach(e => e.remove());
+function printSlip(html, css, px = 500) {
+  unprint();
+  const W = host(), D = W.document, s = D.createElement('style'), d = D.createElement('div'), font = $('link[href*="fonts.googleapis"]')?.href;
+  s.textContent = `${css}@media screen{.slip-print{display:none}}@media print{@page{size:80mm ${Math.max(90, Math.ceil(px * .2646 * 1.06) + 14)}mm;margin:3mm}html,body{height:auto!important;overflow:visible!important;background:#fff!important;padding:0!important;margin:0!important}body>*:not(.slip-print){display:none!important}.slip-print{display:block!important;--body:${getComputedStyle(document.documentElement).getPropertyValue('--body')}}.slip{padding:0!important}}`;
+  s.dataset.slip = d.dataset.slip = 1; d.className = 'slip-print'; d.innerHTML = html;
+  if (font && W !== window && ![...D.querySelectorAll('link')].some(l => l.href === font)) { const l = D.createElement('link'); l.rel = 'stylesheet'; l.href = font; D.head.append(l); }
+  D.head.append(s); D.body.append(d);
+  if (typeof W.print !== 'function') return false;
+  W.print(); return true;
 }
 
 // Keep typed text if the page reloads; the home page clears it between visits

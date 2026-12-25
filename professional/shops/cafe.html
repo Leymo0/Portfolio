@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="format-detection" content="telephone=no,date=no,address=no,email=no"><title>Cafe loyalty card</title>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="demo.css">
+<link rel="stylesheet" href="demo.css"><link rel="stylesheet" href="desk.css">
 <style>
 :root{--bg:#ffc4ce;--ink:#14206b;--pri:#2340c8;--acc:#e0344f;--body:"Baloo Bhaijaan 2";--r:22px;--line:#2340c866;--footink:#ffd9df}
 h1{font-size:clamp(40px,7vw,68px);line-height:1.05;font-weight:800}
@@ -20,12 +20,12 @@ h1{font-size:clamp(40px,7vw,68px);line-height:1.05;font-weight:800}
 @media(max-width:680px){.hero .wrap{grid-template-columns:1fr}.mug{height:290px;max-width:340px}#info{min-height:0;margin-top:12px}}
 </style></head><body>
 <header class="top"><a class="logo" href="#top" data-en="Sidra Coffee">قهوة سدرة</a><nav><a href="#card" data-en="My card">بطاقتي</a><a href="#menu" data-en="Menu">القائمة</a></nav><button id="lang"></button></header>
-<main id="top"><section class="band hero"><div class="wrap"><div><h1 data-en="What is in your cup?">وش داخل كوبك؟</h1><p data-en="Tap a drink to see how we build it.">اضغط على المشروب وشوف كيف نحضّره.</p><div class="chips" id="drinks"></div><p id="info" aria-live="polite"></p></div><div class="mug"><div class="glass" id="glass"></div></div></div></section>
+<main id="top"><section class="band hero"><div class="wrap"><div><h1 data-en="What is in your cup?">وش داخل كوبك؟</h1><p data-en="Tap a drink to see how we build it.">اضغط على المشروب وشوف كيف نحضّره.</p><div class="chips" id="drinks"></div><p id="info" aria-live="polite"></p><button class="btn" id="order"></button></div><div class="mug"><div class="glass" id="glass"></div></div></div></section>
 <section class="band card" id="card"><div class="wrap two" style="align-items:center"><div><h2 data-en="Nine cups, then one on us">تسعة أكواب والعاشر علينا</h2><p style="margin-top:12px;max-width:44ch" data-en="The card lives on the customer's phone, so nobody loses a paper card. The cashier adds a stamp at each purchase.">البطاقة في جوال الزبون، فما تضيع مثل الورقية. الكاشير يضيف ختمًا مع كل طلب.</p></div>
 <div class="pass"><h3 id="left" aria-live="polite"></h3><div id="stamps"></div><div class="chips"><button class="btn" id="add"></button><button class="btn alt" id="undo" data-en="Undo">تراجع</button></div></div></div></section>
 <section class="band menu" id="menu"><div class="wrap"><h2 data-en="Menu">القائمة</h2><div class="two" id="list" style="margin-top:14px"></div></div></section></main>
 <footer class="foot"><div class="wrap"><span data-en="Open daily, 6 AM to midnight">يوميًا من 6 صباحًا حتى 12 ليلًا</span><span data-en="Sample cafe. Name and prices are made up.">مقهى للعرض. الاسم والأسعار من وحي الخيال.</span></div></footer>
-<script src="demo.js"></script><script>{
+<script src="demo.js"></script><script src="desk.js"></script><script>{
 const L={e:['#4a1f12','إسبريسو','Espresso','#fff'],m:['#f6dcc3','حليب مبخّر','Steamed milk','#14206b'],f:['#fffaf2','رغوة','Foam','#14206b'],w:['#a8d8ee','ماء ساخن','Hot water','#14206b'],i:['#cdeef8','ثلج','Ice','#14206b'],c:['#f3cf95','حليب مكثف','Condensed milk','#14206b'],s:['#d9a441','قهوة بالهيل','Coffee with cardamom','#14206b'],v:['#7a3a1c','قهوة مقطرة','Filter coffee','#fff']};
 const D=[['سبانش لاتيه بارد','Iced Spanish latte',21,[['c',14],['m',34],['i',22],['e',18]]],['فلات وايت','Flat white',17,[['e',28],['m',54],['f',8]]],['كورتادو','Cortado',15,[['e',34],['m',34]]],['أمريكانو','Americano',13,[['w',58],['e',24]]],['إسبريسو','Espresso',10,[['e',30]]],['في 60','V60',19,[['v',78]]],['قهوة سعودية','Saudi coffee',12,[['s',62]]]];
 const X=[['كرواسون زبدة','Butter croissant',12],['كيكة التمر','Date cake',18],['كوكيز شوكولاتة','Chocolate cookie',11],['ساندويتش حلومي','Halloumi sandwich',22],['ماء','Water',3]];
@@ -46,5 +46,14 @@ anim(k,[{transform:`translateY(-70px) scale(2.7) rotate(${a})`,opacity:0,easing:
 anim(e,[{boxShadow:'0 0 0 0 #e0344f99'},{boxShadow:'0 0 0 20px #e0344f00'}],{duration:480,delay:285,easing:'ease-out'});
 const j=anim($('.pass'),[{transform:'none'},{transform:'translateY(7px) rotate(-.8deg)'},{transform:'translateY(-3px) rotate(.5deg)'},{transform:'none'}],{duration:300,delay:280,easing:'ease-out'});if(j)j.onfinish=()=>e.style.zIndex=''};
 ready(card);$('#add').onclick=()=>{n=n===9?0:n+1;card();if(n)stomp(n-1)};$('#undo').onclick=()=>{n--;card()};
+// Order ahead: the counter gets it, and a finished order earns a stamp
+const E=[...D.map(x=>x.slice(0,3)),...X],mineIds=[],counted=new Set();
+const stampUp=()=>{if(desk.shown)return;mineIds.forEach(id=>{const x=desk.get(id);if(x?.st===3&&!counted.has(id)){counted.add(id);if(n<9){n++;card();setTimeout(()=>{$('#card').scrollIntoView({block:'center'});setTimeout(()=>stomp(n-1),500)},550)}}})};
+const desk=Desk({key:'cafe',name:['قهوة سدرة','Sidra Coffee'],kitchen:true,no:58,tune:[1175,1568,1976],types:[{k:'o',n:['الطلبات','Orders'],items:E,whoL:['الاسم على الكوب','Name on the cup'],extra:[{k:'way',n:['الاستلام','Collection'],opts:[['من المقهى','At the counter'],['من السيارة','To the car']]}],
+stages:[[['جديد','New'],['ابدأ التحضير','Start making']],[['قيد التحضير','Being made'],['جاهز','Ready']],[['جاهز للاستلام','Ready to collect'],['استلم المبلغ','Take payment']],[['مكتمل','Done']]]}],
+seed:c=>{const m=k=>Date.now()-k*6e4;c.put({who:['ريم','Reem'],x:{way:1},lines:[c.line(0),c.line(8)],made:m(1),hot:1,note:['حليب شوفان','Oat milk']});c.put({who:['بدر','Badr'],x:{way:0},lines:[c.line(1,2)],st:1,made:m(4)});c.put({who:['لمى','Lama'],x:{way:0},lines:[c.line(5),c.line(9)],st:2,made:m(9)});for(const i of[0,2,3,6])c.put({who:FOLK[i],x:{way:i%2},lines:[c.line(i),c.line(7+i%4)],st:3,paid:i%2?'cash':'card',paidAt:Date.now(),made:m(30+i*7)})},
+sample:c=>{const i=Math.random()*7|0;return{who:FOLK[Math.random()*12|0],x:{way:i%2},lines:[c.line(i),...(i%2?[c.line(7+i%4)]:[])]}},change:()=>stampUp()});
+ready(()=>{$('#order').textContent=t('اطلبه الآن واستلمه جاهزًا','Order it now, collect it ready')});
+$('#order').onclick=()=>{const x=D[d],o=desk.add({who:['زبون التطبيق','App customer'],x:{way:0},lines:[desk.line(d)]},true)[0];mineIds.push(o.id);message(t('وصل طلبك للمقهى','Your order has reached the cafe'),`${t('طلب جديد','New order')} #${o.no}\n1 × ${t(x[0],x[1])}: ${sar(x[2])}`,[],true)};
 ready(()=>{const r=a=>a.map(x=>`<div class="row"><b>${t(x[0],x[1])}</b><i></i><span>${sar(x[2])}</span></div>`).join('');$('#list').innerHTML=`<div>${r(D)}</div><div>${r(X)}</div>`});
 }</script></body></html>
