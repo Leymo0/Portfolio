@@ -13,14 +13,14 @@ Working demos for businesses, in Arabic and English. They are samples, not clien
 To add an example, add a row to the `W` list in `professional/index.html` and two pictures (`name-en.webp`, `name-ar.webp`) in `shots/`.
 
 ## Hobbies (`/hobbies`)
-- **PokeRPGLink**: a bottom-screen touch panel for Pokémon fangames on the AYN Thor ([source](https://github.com/Leymo0/PokeRPGLink))
-- **ThorCraft**: Minecraft on the AYN Thor's two screens ([source](https://github.com/Leymo0/ThorCraft))
-- **Riftbound Scanner**: Android card scanner ([source](https://github.com/Leymo0/riftbound-scanner))
-- **Conchilla**: screen sharing for friends ([source](https://github.com/Leymo0/Conchilla))
-- **e=mc^e**: a browser editor for Minecraft recipes and loot
-- **Roll for the Enemy**: a League of Legends draft randomizer
-- **Living Dex Journey** (`/livingdex`): updated by uploading `livingdex/progress.json`
+Every cartridge opens a page in `projects/` that explains it, with pictures, in the project's own style:
+`pokerpglink`, `thorcraft`, `riftbound-scanner`, `living-dex`, `conchilla`, `mc-override-studio` (e=mc^e) and `lol-draft-tool` (Roll for the Enemy).
 
-To add a project, add a row to the `P` list in `hobbies/index.html`.
+- `projects/project.css` and `project.js`: shared layout, picture viewer and next-cartridge link
+- `assets/`: the pictures for each page
+- `tools/`: the two browser tools
+- `livingdex/`: progress page, updated by uploading `livingdex/progress.json`
+
+To add a project, copy a page in `projects/`, add it to `ORDER` in `project.js`, and add a row to the `P` list in `hobbies/index.html`.
 
 Plain HTML, CSS and JavaScript, with no framework and no build step.
