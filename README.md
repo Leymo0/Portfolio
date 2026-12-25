@@ -15,6 +15,12 @@ Working demos for businesses, in Arabic and English. They are samples, not clien
 
 To add an example, add a row to the `W` list in `professional/index.html` and two pictures (`name-en.webp`, `name-ar.webp`) in `shots/`.
 
+## LeAYN client portal (`/leayn`)
+Shop owners sign in to see bills, pay and ask for support. `?preview=client` and `?preview=admin` run on made-up data.
+- `config.js`: database address and public key. Empty means preview only
+- `backend/schema.sql`: tables and access rules. `backend/invite.ts`: makes one-time sign-in links
+- `lib/supabase.js`: supabase-js, kept here so no script loads from another site
+
 ## Hobbies (`/hobbies`)
 Every cartridge opens a page in `projects/` that explains it, with pictures, in the project's own style:
 `pokerpglink`, `thorcraft`, `riftbound-scanner`, `living-dex`, `conchilla`, `mc-override-studio` (e=mc^e) and `lol-draft-tool` (Roll for the Enemy).
